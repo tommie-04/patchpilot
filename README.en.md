@@ -16,18 +16,29 @@ Defaults are ⭐ 10 or more, over three months of sustained maintenance and mean
 
 Then say “Walk me through option 2.” PatchPilot helps you reproduce the issue, understand the code, test a change, prepare a PR and respond to review.
 
-## 📦 Install
+## 🚀 Install and use
 
-**🤖 Ask your agent** to do it for you.
+### 🤖 Ask your agent (recommended)
 
-> Clone https://github.com/tommie-04/patchpilot, inspect the installer, install skills/patchpilot for the agent I'm using and verify the installation. Preserve any local edits.
+Copy this prompt and send it to your coding agent:
 
-**⌨️ Use npx** with a GitHub CLI account that has access to this private repository.
+```text
+Install this skill and follow its workflow to find open-source projects where I can contribute:
+https://github.com/tommie-04/patchpilot
 
-```sh
-gh repo clone tommie-04/patchpilot
-cd patchpilot
-npx skills add ./skills/patchpilot -g
+I know Python and AI agents. Find issues I can reproduce locally.
 ```
 
-Select your agent and start a new session. Use `$patchpilot` in Codex or `/patchpilot` in Claude Code.
+Replace the last line with your skills, interests or goals. No open-source experience is needed.
+
+### ⌨️ Install with npx
+
+With Node.js installed, run:
+
+```bash
+npx skills add tommie-04/patchpilot --skill patchpilot -g
+```
+
+Select your agent, start a new session, and use `$patchpilot` in Codex or `/patchpilot` in Claude Code. Describe what you want to work on. Pick a recommendation by number or share a repository, issue or review link.
+
+Live discovery requires GitHub read access via a browser, connector or authenticated GitHub CLI. Installing the public skill does not require a GitHub login.
