@@ -30,6 +30,8 @@ Never create busywork to meet a PR quota. A small typo that changes a command ca
 
 ## Keep the patch reviewable
 
+For implementation, follow [the patch guide](references/patch.md). Write an initial plan, inspect 3–5 similar merged PRs when available, revise against local conventions, reproduce and verify, then review the final diff before deciding to submit.
+
 Before choosing the smallest diff, trace one real input to the user-visible result. For a setting, identify who can change it, when it takes effect, and what state must stay unchanged. Try a counterexample where the convenient implementation affects the wrong user or only future data. If the issue is unavailable and two interpretations change the public contract, state the assumption, investigate locally and flag the decision before proposing it as settled.
 
 Name the observable failure and what must keep working. For a bug, try the smallest failing example on the base and repeat it after the change. For docs, follow the edited instructions or check the referenced symbol. Use existing fixtures and neighboring idioms before adding machinery.
