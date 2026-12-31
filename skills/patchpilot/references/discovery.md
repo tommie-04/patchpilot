@@ -2,7 +2,9 @@
 
 ## Search outside the current checkout
 
-Use the capabilities named by the user. Do not require a language, account, résumé or time estimate to start. Infer adjacent tasks, not personal facts. For "Agent and RAG", try tool calling, context management, retrieval evaluation, indexing and reranking. Only narrow to a language when requested. Respect explicit size, accessibility and time preferences. Never use stars as a qualifying or scoring signal.
+Use the capabilities named by the user. Do not require a language, account, résumé or time estimate to start. Infer adjacent tasks, not personal facts. For "Agent and RAG", try tool calling, context management, retrieval evaluation, indexing and reranking. Only narrow to a language when requested. Respect explicit size, accessibility and time preferences. Consider stars as context for project reach alongside real maintenance, outside contributions and personal fit. Popularity alone cannot qualify a project. Apply no default minimum. A preference for popular projects is softer than a required threshold.
+
+For a hard minimum, translate “1k+”, “至少一千” and “1000 以上” to `--min-stars 1000` (inclusive), and “超过 1000” to `--min-stars 1001`. Add `stars:>=1000` to repository searches for the first example. Recheck the live integer count for every finalist, including direct and issue-derived leads. Do not round a displayed 1k up to meet the cutoff. Exclude unverified counts under a hard minimum and report the shortfall instead of relaxing the user's requirement.
 
 Use read-only GitHub search and repo tools. Mix topic and description searches with a search for recent open issues by symptom, including less visible projects. For example, try `is:issue is:open "reranking" comments:>1` sorted by recent update. Repeat for a different subfield. Sample at least two distinct routes before ranking. Look beyond the first page when there are too few candidates or only famous frameworks. Avoid counting mirrors separately.
 
@@ -12,7 +14,7 @@ With authenticated GitHub CLI and Python 3, optionally run this helper relative 
 python3 -B scripts/discover.py --query 'topic:rag' --query 'topic:ai-agents' --query 'retrieval in:description' --limit 12
 ```
 
-Use repeated `--repo owner/name` for leads from issue searches. Default window 90 days. Each repo sample covers at most 20 recently updated open issues with eight recent comments and six cross-references per issue, plus 32 recently updated merged PRs with up to four reviews each. No star data. The helper drops obvious bots and self-merges and flags some linked PRs. It cannot establish human identity, full history, policy or task availability. Read titles and relevant threads directly. Do not send the entire JSON to the user. On errors use a connector or public pages, reduce scope on rate limits and disclose missing checks. No live access means no current verified recommendations. Offer search terms or work from user-supplied snapshots instead.
+Use repeated `--repo owner/name` for leads from issue searches. Default window 90 days. Each repo sample covers at most 20 recently updated open issues with eight recent comments and six cross-references per issue, plus 32 recently updated merged PRs with up to four reviews each. The helper returns stars for each repository. The helper drops obvious bots and self-merges and flags some linked PRs. It cannot establish human identity, full history, policy or task availability. Read titles and relevant threads directly. Do not send the entire JSON to the user. On errors use a connector or public pages, reduce scope on rate limits and disclose missing checks. No live access means no current verified recommendations. Offer search terms or work from user-supplied snapshots instead.
 
 ## Vet every finalist
 
@@ -24,11 +26,11 @@ Use repeated `--repo owner/name` for leads from issue searches. Default window 9
 
 ## Report and hand off
 
-Use the user's language. Give the check date, sample scope and material limitations. Return **3–5 distinct projects** by default, fewer if the evidence runs out. Rank by fit, usefulness of the next step, responsiveness over time and ability to verify locally. Include a smaller active project when earned. Prefer a mix of concrete fixes and learning opportunities. Never imply exhaustive coverage or guaranteed acceptance.
+Use the user's language. Give the check date, sample scope and material limitations. Return **3–5 distinct projects** by default, fewer if the evidence runs out. Rank by fit, usefulness of the next step, responsiveness over time and ability to verify locally, using star count as a secondary signal for reach. Include a smaller active project when earned. Prefer a mix of concrete fixes and learning opportunities. Never imply exhaustive coverage or guaranteed acceptance.
 
 For each numbered choice include:
 
-- Link, what it does, personal fit and dated maintenance evidence with links.
+- Link, current star count with check date, what it does, personal fit and dated maintenance evidence with links.
 - An open issue, its ownership/overlap and action (patch candidate, reproduce, discuss, help an existing PR). Say what has already been tried.
 - Linked rules and a merged PR to learn from, with a specific pattern to study.
 - First local experiment, expected observation and what the user can learn.

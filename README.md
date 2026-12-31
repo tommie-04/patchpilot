@@ -1,39 +1,31 @@
-# PatchPilot
+# 🧭 PatchPilot
 
-Find GitHub projects that need your skills. Pick an issue, test a fix and prepare a pull request with your coding agent.
+[English](README.en.md)
 
-[简体中文](README.zh-CN.md) · [Example shortlist](examples/agent-rag.zh-CN.md) · [How we evaluate it](evals/README.md)
+## 🔎 PatchPilot 是什么？
 
-> $patchpilot I know AI agents and RAG. Find active projects where I can contribute.
+PatchPilot 是一个根据你的技术特长推荐开源项目的 Agent Skill。告诉它你擅长什么，它会在 GitHub 上为你挑选 **3–5 个值得参与的项目**，从真实的 Issue 里找出你能帮上忙的地方。
 
-Get **3–5 recommendations** with links to real maintenance activity, open issues, contribution rules and a merged PR worth studying. PatchPilot checks discussions for existing work and suggests one experiment per project. It ignores star counts and returns fewer projects when evidence is thin.
+它会参考 ⭐ Star 数，也会看维护者是否回应问题、外部贡献者的 PR 是否被合并、你感兴趣的任务是否已有人接手。每个推荐都附上贡献规范、参考 PR 和动手的第一步。
 
-> Walk me through option 2, one step at a time.
+💬 **试试这样问**
 
-PatchPilot rechecks the issue, helps you reproduce the problem and explains the relevant code. Then it guides you through testing, a focused PR and reviewer feedback. Asking for recommendations never authorizes posting or claiming work.
+> 请用 PatchPilot 帮我找几个适合参与的开源项目。我擅长 Python、Agent 和 RAG，希望项目至少有 1,000 个 Star，最好有能在周末复现的 Bug。
 
-## Install
+选好后，接着说「带我做第 2 个」。PatchPilot 会陪你复现问题、读懂源码、验证修改，再准备 PR 和回复评审。
 
-With access to this private repository, clone it on macOS or Linux and install for Codex.
+## 📦 安装
+
+**🤖 让 Agent 安装**　复制下面这句话发给你的 Agent。
+
+> 请从 https://github.com/tommie-04/patchpilot 克隆仓库，检查安装脚本，把 skills/patchpilot 安装到我当前使用的 Agent，确认安装成功。如果已有本地修改，请保留。
+
+**⌨️ 使用 npx**　仓库目前为私有，请先用有访问权限的账号登录 GitHub CLI。
 
 ```sh
 gh repo clone tommie-04/patchpilot
 cd patchpilot
-sh install.sh codex
+npx skills add ./skills/patchpilot -g
 ```
 
-For Claude Code, use `sh install.sh claude` in the last step. Start a new session and invoke `$patchpilot` in Codex or `/patchpilot` in Claude Code. Already have the checkout? Just run the installer.
-
-Discovery needs read access to GitHub through a connector, browser or authenticated GitHub CLI. The optional sampling script uses Python 3 and `gh`. The skill also works on a local diff offline.
-
-The installer copies only the skill. To update, pull the latest changes, back up the existing patchpilot folder outside your skills directory and rerun the installer. To uninstall, move that folder out and restart.
-
-## Repository
-
-| Path | Contents |
-| --- | --- |
-| [skills/patchpilot](skills/patchpilot) | Installable skill, references and GitHub sampler |
-| [examples](examples) | Worked recommendations |
-| [evals](evals/README.md) | Tests, blind comparisons and ongoing field checks |
-
-Review every change yourself and follow the upstream AI policy. The skill gives guidance and uses the tools available to your agent.
+按提示选择 Agent，安装后新开会话。在 Codex 输入 `$patchpilot`，在 Claude Code 输入 `/patchpilot`。

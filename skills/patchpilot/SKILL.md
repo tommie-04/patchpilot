@@ -9,7 +9,7 @@ Optimize for a useful outcome that a maintainer can verify quickly. Start at the
 
 ## Start from the request
 
-- **Skills or interests, no target** — read [discovery](references/discovery.md) and search across GitHub. A one-line description is enough. Return 3–5 evidence-backed projects when available, including work to do, rules, reference PRs and a first experiment. Never rank by stars. Do not default to the current checkout.
+- **Skills or interests, no target** — read [discovery](references/discovery.md) and search across GitHub. A one-line description is enough. Return 3–5 evidence-backed projects when available, including work to do, rules, reference PRs and a first experiment. Consider GitHub stars as one signal alongside fit and real collaboration. Honor explicit star thresholds, with no default minimum. Do not default to the current checkout.
 - **User picks a recommendation** — carry forward that project and opportunity. Refresh availability, then guide the user through the first concrete step. Respect requests to learn one step at a time.
 - **Named repo, issue, diff or review** — skip the shortlist and help with that task.
 

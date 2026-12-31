@@ -24,7 +24,7 @@ def project():
                  timelineItems=dict(nodes=[dict(source=dict(url='active', state='OPEN')),
                                            dict(source=dict(url='old', state='CLOSED'))]))
     return dict(isPrivate=False, isArchived=False, isDisabled=False, isFork=False,
-                nameWithOwner='a/b', description='RAG', defaultBranchRef=dict(name='main'),
+                nameWithOwner='a/b', stargazerCount=0, description='RAG', defaultBranchRef=dict(name='main'),
                 issues=dict(nodes=[issue]), pullRequests=dict(nodes=[pr]))
 
 
@@ -33,9 +33,22 @@ class Signals(unittest.TestCase):
         for flag in ('isPrivate', 'isArchived', 'isDisabled', 'isFork'):
             self.assertIsNone(mod.summarize(dict(project(), **{flag: True}), '2026-01'))
 
-    def test_star_invariance_and_work_in_progress(self):
+    def test_star_minimum(self):
+        for count in (999, 1000, 1001):
+            repo = dict(project(), stargazerCount=count)
+            item = mod.summarize(repo, '2026-01', 1000)
+            self.assertEqual(item is not None, count >= 1000)
+            if item:
+                self.assertEqual(item['stars'], count)
+        self.assertIsNone(mod.summarize(dict(project(), isArchived=True, stargazerCount=999999), '2026-01', 1000))
+
+    def test_stars_do_not_replace_maintenance_evidence(self):
         sample = mod.summarize(project(), '2026-01')
-        self.assertEqual(sample, mod.summarize(dict(project(), stargazerCount=999999), '2026-01'))
+        popular = mod.summarize(dict(project(), stargazerCount=999999), '2026-01')
+        self.assertEqual(sample['stars'], 0)
+        self.assertEqual(popular['stars'], 999999)
+        self.assertEqual(sample['merges'], popular['merges'])
+        self.assertEqual(sample['issues'], popular['issues'])
         self.assertEqual(len(sample['merges']), 1)
         issue = sample['issues'][0]
         self.assertEqual(issue['related_open_prs'], ['active'])

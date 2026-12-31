@@ -10,7 +10,7 @@ SEARCH = """query($q:String!){ search(query:$q,type:REPOSITORY,first:12){
  nodes{... on Repository{nameWithOwner isPrivate isFork isArchived}}}}"""
 SAMPLE = """query($owner:String!, $name:String!){
  repository(owner:$owner,name:$name){
- nameWithOwner description url isPrivate isArchived isDisabled isFork defaultBranchRef{name}
+ nameWithOwner stargazerCount description url isPrivate isArchived isDisabled isFork defaultBranchRef{name}
  issues(first:20,states:OPEN,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{
  title url updatedAt author{__typename login} assignees(first:3){nodes{login}}
  labels(first:6){nodes{name}} comments(last:8){totalCount nodes{url createdAt authorAssociation author{__typename login}}}
@@ -43,8 +43,10 @@ def human(actor):
         return actor['login']
 
 
-def summarize(repo, since):
+def summarize(repo, since, min_stars=0):
     if not repo or any(repo[k] for k in ('isPrivate','isArchived','isDisabled','isFork')):
+        return None
+    if repo['stargazerCount'] < min_stars:
         return None
     merged, issues = [], []
     for pr in repo['pullRequests']['nodes']:
@@ -76,7 +78,7 @@ def summarize(repo, since):
                            responses=responses, related_open_prs=refs,
                            comment_count=comments['totalCount'],
                            latest_human_comment=discussion[-1] if discussion else None))
-    return dict(repo=repo['nameWithOwner'], description=repo['description'],
+    return dict(repo=repo['nameWithOwner'], stars=repo['stargazerCount'], description=repo['description'],
                 branch=(repo['defaultBranchRef'] or {}).get('name'), merges=merged, issues=issues)
 
 
@@ -86,7 +88,10 @@ def main():
     parser.add_argument('--repo', action='append', default=[], help='owner/name, repeatable')
     parser.add_argument('--days', type=int, default=90)
     parser.add_argument('--limit', type=int, default=10)
+    parser.add_argument('--min-stars', type=int, default=0, help='inclusive GitHub star minimum')
     args = parser.parse_args()
+    if args.min_stars < 0:
+        parser.error('--min-stars must be nonnegative')
     if not (args.query or args.repo) or not 1 <= args.days <= 365 or not 1 <= args.limit <= 20:
         parser.error('Pass --query or --repo, days 1..365, limit 1..20')
     now = dt.datetime.now(dt.timezone.utc)
@@ -94,6 +99,8 @@ def main():
     pools = []
     for term in args.query:
         q = term + ' is:public archived:false fork:false pushed:>=' + since[:10]
+        if args.min_stars:
+            q += f' stars:>={args.min_stars}'
         matches = query(SEARCH, q=q)['search']['nodes']
         pools.append([r['nameWithOwner'] for r in matches if r and not
                       (r['isPrivate'] or r['isArchived'] or r['isFork'])])
@@ -109,12 +116,12 @@ def main():
             parser.error('Expected owner/name')
         try:
             owner, slug = name.split('/')
-            sample = summarize(query(SAMPLE, owner=owner, name=slug)['repository'], since)
+            sample = summarize(query(SAMPLE, owner=owner, name=slug)['repository'], since, args.min_stars)
             if sample:
                 samples.append(sample)
         except (RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError) as error:
             missing.append([name, str(error)[:240]])
-    print(json.dumps(dict(checked=now.isoformat(), since=since, errors=missing,
+    print(json.dumps(dict(checked=now.isoformat(), since=since, min_stars=args.min_stars, errors=missing,
                           samples=samples), ensure_ascii=False, indent=2))
     return 0 if samples else 1
 
