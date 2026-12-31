@@ -1,95 +1,95 @@
 # 🧭 PatchPilot
 
-> 帮你从 GitHub 找到真正适合动手的开源任务，并陪你完成复现、改码、提 PR 到回复 Review 的全流程 Agent Skill。
+> An Agent Skill that helps you find genuinely approachable open-source tasks on GitHub—and guides you from reproduction and patching to opening a PR and replying to reviews.
 
-[English](README.en.md) · [SKILL 入口](skills/patchpilot/SKILL.md) · [贡献指南](CONTRIBUTING.md) · [MIT](LICENSE)
-
----
-
-## ✨ PatchPilot 是什么？
-
-想参与开源，但只让 Agent 一句“帮我找个项目修 Issue 提 PR”，往往容易忽略项目规范、做出不合要求或重复的改动，既帮不上维护者，自己也很难真正学到东西。
-
-**PatchPilot** 希望帮你把这件事做扎实：
-
-- 🔍 **看真实活跃度，不止看 Star**：默认从 GitHub 挑选 **5 个**持续维护且有真实 Issue、PR 和社区交流的项目；筛掉已被认领或重复的任务。证据不足时如实少选。
-- 📜 **先懂规矩，再动手**：针对具体项目核查 `CONTRIBUTING`、贡献模板、AI Policy、CLA/DCO 与维护者讨论，并参考同仓库 **3–5 个类似已合并 PR** 再定方案。
-- 🛠️ **零经验也能上手**：只需说说你擅长或感兴趣的方向（没经验也没关系），它会给出难度适配的任务（Bug、功能、文档或测试均可）和第一步本地实验建议。
-- 🔒 **默认只读，边界清晰**：发现与评估阶段只读；评论、认领或开 PR 默认先给草稿，经你确认后再执行。
+[中文](README.md) · [SKILL Entry](skills/patchpilot/SKILL.md) · [Contributing Guide](CONTRIBUTING.md) · [MIT](LICENSE)
 
 ---
 
-## 🚀 安装与使用
+## ✨ What is PatchPilot?
 
-### 🤖 方式一：直接让 Agent 安装并使用（推荐）
+Simply telling an agent *"find an open-source repo, fix an issue, and open a PR"* often leads to overlooked guidelines, duplicate work, or changes that don't fit the project—creating extra noise for maintainers without helping you learn much.
 
-复制下面这段口令，发送给你的 Agent：
+**PatchPilot** helps you approach it the right way:
+
+- 🔍 **Real Activity Over Vanity Stars**: Selects **5** actively maintained GitHub projects by default with genuine issues, PRs, and community discussions—filtering out claimed or duplicate tasks, and returning fewer picks honestly when evidence falls short.
+- 📜 **Project-Specific Conventions First**: Checks each repo's `CONTRIBUTING` guide, templates, AI policy, CLA/DCO, and maintainer threads, and studies **3–5 similar merged PRs** before proposing a plan.
+- 🛠️ **Beginner-Friendly & Skill-Matched**: Share what you know or what interests you (no prior experience required) to get tasks matched to your level—across bug fixes, features, docs, or tests—along with a concrete first local step.
+- 🔒 **Read-Only by Default**: Discovery and evaluation stay strictly read-only. Comments, issue claims, and PRs are drafted for your approval first.
+
+---
+
+## 🚀 Installation & Usage
+
+### 🤖 Option 1: Let Your Agent Install & Run It (Recommended)
+
+Copy and send this prompt to your agent:
 
 ```text
-请安装这个 Skill，并按照它的流程帮我找到适合参与的开源项目：
+Please install this Skill and follow its workflow to find open-source projects I can contribute to:
 https://github.com/tommie-04/patchpilot
 
-我的情况：我熟悉 Python 和 AI Agent，希望找到能在本地复现的问题。
+My background: I'm familiar with Python and AI Agents, and I'd like issues I can reproduce locally.
 ```
 
-最后一句可以换成你的技能、兴趣或要求。没有开源经验，也可以直接说「我想第一次参与开源」。
+You can replace the last line with your own skills, interests, or preferences. New to open source? Simply say *"I want to make my first open-source contribution."*
 
-### ⌨️ 方式二：使用 npx 安装
+### ⌨️ Option 2: Install via npx
 
-如果已安装 Node.js，在终端运行：
+If you have Node.js installed, run:
 
 ```bash
 npx skills add tommie-04/patchpilot --skill patchpilot -g
 ```
 
-选择你的 Agent。安装完成后新开会话，Codex 用 `$patchpilot`，Claude Code 用 `/patchpilot`，告诉 Agent 你的需求。
+Select your agent. Once installed, start a new session—use **`$patchpilot`** in Codex or **`/patchpilot`** in Claude Code—and tell the agent what you're looking for.
 
-例如：
+For example:
 
-> 我擅长 Java，帮我找 5 个至少 1,000 星、适合做功能贡献的项目。
+> I'm strong in Java—find me 5 projects with at least 1,000 stars that are good for feature contributions.
 
-> 我没做过开源，帮我找 2 个不用 API Key、能在本地验证的小问题。
+> I'm new to open source—find me 2 small issues that don't require an API key and can be verified locally.
 
-选中一个项目后，说「带我做第 2 个」，或直接提供仓库、Issue 或 Review 链接。
+After picking a project, say **"Walk me through #2"**, or share a repository, issue, or review link directly.
 
-> 在线发现项目需要 Agent 能读取 GitHub；可使用浏览器、GitHub 连接器或已登录的 GitHub CLI（`gh`）。安装公开 Skill 本身不需要登录 GitHub。
+> Online discovery requires the agent to read GitHub (via browser, a GitHub connector, or an authenticated GitHub CLI `gh`). Installing the public Skill itself does not require signing in to GitHub.
 
 ---
 
-## ⚙️ 默认配置
+## ⚙️ Default Settings
 
-所有默认值都可以直接在对话中用**自然语言调整**（例如：`只找 2 个，至少 1,000 星，能离线复现`）：
+All defaults can be overridden in plain language (e.g., *"only 2 repos, 1,000+ stars, reproducible offline"*):
 
-| 配置项 | 默认规则 |
+| Setting | Default Behavior |
 | :--- | :--- |
-| 🎯 **推荐数量** | **5 个**不同仓库（证据不足时少给并说明差几个，不凑数） |
-| ⭐ **Star 门槛** | **≥ 10**（支持自定义，包括 0 星） |
-| ⏱️ **维护活跃度** | 实质维护跨度超过 **3 个自然月**（覆盖 ≥ 3 个不同月份），且近 30 天有进展 |
-| 🤝 **社区参与度** | 有真实 Issue、实质讨论或评审，以及外部贡献者的已合并 PR |
-| 📌 **任务可做性** | 核查正文、评论、指派和关联 PR，排除重复或已有人接手的工作 |
-| 📊 **排序优先级** | 先看能力适配、任务价值和验证难度，再优先可直接着手的机会；Star 作为次要参考 |
-| 📚 **参考 PR** | 选定任务后，尽量参考同仓库 **3–5 个**类似的已合并 PR |
-| 🔐 **操作权限** | 发现阶段只读；评论、认领和开 PR 默认先出草稿，按你的授权执行 |
+| 🎯 **Shortlist Size** | **5** distinct repositories (returns fewer and notes the gap if evidence is insufficient) |
+| ⭐ **Star Threshold** | **≥ 10** stars (customizable to any count, including 0) |
+| ⏱️ **Maintenance Span** | Substantive maintenance strictly exceeding **3 calendar months** (across ≥ 3 distinct months), with progress in the last 30 days |
+| 🤝 **Community Health** | Genuine issues, substantive discussions/reviews, and merged PRs from external contributors |
+| 📌 **Task Availability** | Checks issue body, comments, assignees, and linked PRs to exclude duplicates or claimed work |
+| 📊 **Ranking** | Prioritizes skill fit, task value, and verification difficulty, then directly actionable opportunities; star count is a secondary reference |
+| 📚 **Reference PRs** | Studies **3–5** similar merged PRs in the same repo once a task is selected |
+| 🔐 **Permissions** | Read-only during discovery; drafts comments, claims, and PRs for your explicit approval |
 
 ---
 
 <details>
-<summary>🗂️ Skill 目录结构（点击展开）</summary>
+<summary>🗂️ Skill Directory Structure (click to expand)</summary>
 
-核心文件位于 `skills/patchpilot/`：
+Core files live under `skills/patchpilot/`:
 
-| 文件 / 目录 | 用途 |
+| File / Directory | Purpose |
 | :--- | :--- |
-| `SKILL.md` | Agent 入口，根据请求决定从发现、复现、改码还是回复评审切入 |
-| `agents/openai.yaml` | Codex 展示名称、简短介绍和默认示例提示 |
-| `references/discovery.md` | 搜索、维护记录核实、难度判断与推荐展示指南 |
-| `references/evidence.md` | 候选项目的证据格式规范（日期、链接、规范与第一步实验） |
-| `references/triage.md` | 判断何时改代码、何时补充复现或先讨论的决策案例 |
-| `references/patch.md` | 从初步方案、参考 PR 到复现、修改、测试与复核的指引 |
-| `references/review.md` | 评审回复示例，帮助判断该改代码、补证据还是澄清需求 |
-| `scripts/discover.py` | 通过 `gh` CLI 采样仓库、Issue 和已合并 PR，标出可能已认领的线索 |
-| `scripts/shortlist.py` | 对整理好的证据按数量、星数、日期和难度进行校验、筛选、排序与去重 |
+| `SKILL.md` | Agent entry point; routes requests to discovery, reproduction, patching, or review replies |
+| `agents/openai.yaml` | Codex display name, short description, and default example prompts |
+| `references/discovery.md` | Guide for searching, verifying maintenance history, assessing difficulty, and presenting picks |
+| `references/evidence.md` | Evidence schema for candidates (verifiable dates, direct links, rules, and first local step) |
+| `references/triage.md` | Case studies on when to write code vs. add a reproduction or discuss first |
+| `references/patch.md` | Workflow from initial plan and reference PRs to reproduction, minimal fix, tests, and review |
+| `references/review.md` | Review-response examples for deciding between code changes, extra evidence, or clarification |
+| `scripts/discover.py` | Samples repos, issues, and merged PRs via `gh` CLI and flags potential claim signals |
+| `scripts/shortlist.py` | Validates, filters, ranks, and deduplicates collected candidate evidence |
 
 </details>
 
-欢迎通过 Issue 分享使用体验或提交改进。PatchPilot 原创内容采用 [MIT 许可证](LICENSE)，历史评测引用的上游代码保留[原许可证及归属声明](THIRD_PARTY_NOTICES.md)。
+Issues sharing your feedback or improvements are always welcome. Original PatchPilot content is licensed under the [MIT License](LICENSE); upstream code referenced in historical evaluations retains its [original licenses and attributions](THIRD_PARTY_NOTICES.md).
