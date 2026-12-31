@@ -1,7 +1,13 @@
 """Exercise evidence filters without contacting GitHub."""
 import importlib.util
+import json
+import subprocess
+import sys
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 path = Path(__file__).resolve().parents[1] / 'skills/patchpilot/scripts/discover.py'
 spec = importlib.util.spec_from_file_location('discovery', path)
@@ -30,7 +36,6 @@ def project():
 
 class Signals(unittest.TestCase):
     def test_search_pagination_and_failure(self):
-        from unittest.mock import patch
         def page(name, cursor):
             return {'search': {'nodes': [dict(nameWithOwner=name, isPrivate=False,
                        isArchived=False,isFork=False)], 'pageInfo': {'endCursor':cursor,'hasNextPage':bool(cursor)}}}
@@ -107,6 +112,69 @@ class Signals(unittest.TestCase):
         sample = mod.summarize(project(), '2026-04')
         self.assertFalse(sample['merges'] or sample['issues'])
 
+
+    def test_reports_skipped_repositories_and_query_errors(self):
+
+        cases = {
+            'ok': dict(project(), nameWithOwner='a/ok', stargazerCount=10),
+            'fork': dict(project(), isFork=True),
+            'archive': dict(project(), isArchived=True),
+            'private': dict(project(), isPrivate=True),
+            'disabled': dict(project(), isDisabled=True),
+            'mirror': dict(project(), mirrorUrl='https://example.com/mirror'),
+            'small': dict(project(), stargazerCount=9),
+            'missing': None,
+        }
+
+        def sample(document, **variables):
+            return {'repository': cases[variables['name']]}
+
+        args = ['discover.py', '--limit', '8']
+        for slug in cases:
+            args.extend(['--repo', 'a/' + slug])
+        output = StringIO()
+        with patch('shutil.which', return_value='/path/gh'), patch.object(sys, 'argv', args), \
+                patch.object(mod, 'query', side_effect=sample), redirect_stdout(output):
+            self.assertEqual(mod.main(), 0)
+        data = json.loads(output.getvalue())
+        self.assertEqual([x['repo'] for x in data['samples']], ['a/ok'])
+        self.assertEqual(data['attempted'], 8)
+        skipped = dict(data['skipped'])
+        self.assertEqual(set(skipped), set('a/' + name for name in cases if name not in ('ok', 'missing')))
+        self.assertEqual(skipped['a/fork'], 'fork')
+        self.assertEqual(skipped['a/archive'], 'archived repository')
+        self.assertIn('9 < 10', skipped['a/small'])
+        self.assertEqual([x[0] for x in data['errors']], ['a/missing'])
+
+    def test_search_returned_filter_is_visible(self):
+
+        page = {'search': {'nodes': [
+            dict(nameWithOwner='a/ok', isPrivate=False, isArchived=False, isFork=False),
+            dict(nameWithOwner='a/fork', isPrivate=False, isArchived=False, isFork=True),
+        ], 'pageInfo': {'hasNextPage': False, 'endCursor': None}}}
+        replies = [page, {'repository': dict(project(), nameWithOwner='a/ok', stargazerCount=10)},
+                   {'repository': dict(project(), isFork=True)}]
+        out = StringIO()
+        args = ['discover.py', '--query', 'RAG', '--limit', '2']
+        with patch('shutil.which', return_value='/path/gh'), patch.object(sys, 'argv', args), \
+                patch.object(mod, 'query', side_effect=replies), redirect_stdout(out):
+            self.assertEqual(mod.main(), 0)
+        self.assertEqual(json.loads(out.getvalue())['skipped'], [['a/fork', 'fork']])
+
+    def test_missing_gh_message(self):
+        with patch('shutil.which', return_value=None), patch.object(sys, 'argv', ['discover.py', '--repo', 'a/b']), patch.object(mod, 'query') as query:
+            with self.assertRaisesRegex(RuntimeError, 'Install.*gh auth login'):
+                mod.main()
+            query.assert_not_called()
+
+    def test_auth_error_stops_sampling_with_actionable_message(self):
+        proc = subprocess.CompletedProcess(['gh'], 1, '', 'To get started with GitHub CLI, please run:  gh auth login')
+        args = ['discover.py', '--repo', 'a/b', '--repo', 'c/d']
+        with patch('shutil.which', return_value='/path/gh'), patch.object(sys, 'argv', args), \
+                patch.object(mod.subprocess, 'run', return_value=proc) as run:
+            with self.assertRaisesRegex(RuntimeError, 'Run gh auth login'):
+                mod.main()
+            run.assert_called_once()
 
 if __name__ == '__main__':
     unittest.main()

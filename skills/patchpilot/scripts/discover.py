@@ -3,12 +3,13 @@ import argparse
 import datetime as dt
 import json
 import re
+import shutil
 import subprocess
 import sys
 
 SEARCH = """query($q:String!, $cursor:String){ search(query:$q,type:REPOSITORY,first:12,after:$cursor){
  pageInfo{hasNextPage endCursor}
- nodes{... on Repository{nameWithOwner isPrivate isFork isArchived}}}}"""
+ nodes{... on Repository{nameWithOwner}}}}"""
 SAMPLE = """query($owner:String!, $name:String!){
  repository(owner:$owner,name:$name){
  nameWithOwner stargazerCount description url isPrivate isArchived isDisabled isFork mirrorUrl defaultBranchRef{name}
@@ -25,13 +26,20 @@ SAMPLE = """query($owner:String!, $name:String!){
  }}"""
 
 
+class AuthenticationError(RuntimeError):
+    pass
+
+
 def query(document, **variables):
     cmd = ['gh', 'api', 'graphql', '-f', 'query=' + document]
     for key, value in variables.items():
         cmd.extend(['-f', key + '=' + value])
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=40)
     if proc.returncode:
-        raise RuntimeError(proc.stderr.strip()[:240] or 'GitHub query failed')
+        message = proc.stderr.strip()
+        if re.search(r'gh auth login|HTTP 401|bad credentials|not logged in|set.+GH_TOKEN', message, re.I):
+            raise AuthenticationError('GitHub CLI authentication required. Run gh auth login or configure GH_TOKEN.')
+        raise RuntimeError(message[:240] or 'GitHub query failed')
     obj = json.loads(proc.stdout)
     if obj.get('errors'):
         raise RuntimeError('Incomplete GitHub response')
@@ -53,10 +61,22 @@ CLAIM = re.compile(
     r"|我(?:来|想|打算|准备|正在|愿意)(?:接|做|修|处理|提|实现|尝试)|/assign(?:-me| me)?\b", re.I)
 
 
-def summarize(repo, since, min_stars=0):
-    if not repo or repo.get("mirrorUrl") or any(repo[k] for k in ('isPrivate','isArchived','isDisabled','isFork')):
-        return None
+def exclusion_reason(repo, min_stars):
+    if not repo:
+        return 'repository unavailable'
+    if repo.get('mirrorUrl'):
+        return 'mirror'
+    for flag, reason in (('isPrivate', 'private repository'), ('isArchived', 'archived repository'),
+                         ('isDisabled', 'disabled repository'), ('isFork', 'fork')):
+        if repo[flag]:
+            return reason
     if repo['stargazerCount'] < min_stars:
+        return f"below star minimum ({repo['stargazerCount']} < {min_stars})"
+    return None
+
+
+def summarize(repo, since, min_stars=0):
+    if exclusion_reason(repo, min_stars):
         return None
     merged, issues = [], []
     for pr in repo['pullRequests']['nodes']:
@@ -99,8 +119,7 @@ def search_names(term, pages):
     variables = {'q': term}
     for _ in range(pages):
         result = query(SEARCH, **variables)['search']
-        names.extend(r['nameWithOwner'] for r in result['nodes']
-                     if r and not (r['isPrivate'] or r['isArchived'] or r['isFork']))
+        names.extend(r['nameWithOwner'] for r in result['nodes'] if r and r.get('nameWithOwner'))
         info = result['pageInfo']
         if not info['hasNextPage'] or not info['endCursor']:
             break
@@ -121,6 +140,8 @@ def main():
         parser.error('--min-stars must be nonnegative')
     if not (args.query or args.repo) or not 1 <= args.days <= 365 or not 1 <= args.limit <= 50:
         parser.error('Pass --query or --repo, days 1..365, limit 1..50')
+    if not shutil.which('gh'):
+        raise RuntimeError('GitHub CLI (gh) not found. Install it from https://cli.github.com/ and run gh auth login.')
     now = dt.datetime.now(dt.timezone.utc)
     since = (now - dt.timedelta(days=args.days)).isoformat(timespec='seconds').replace('+00:00','Z')
     pools = []
@@ -130,7 +151,7 @@ def main():
             q += f' stars:>={args.min_stars}'
         pools.append(search_names(q, args.pages))
     names = args.repo + [pool[i] for i in range(12 * args.pages) for pool in pools if i < len(pool)]
-    samples, missing, seen = [], [], set()
+    samples, skipped, missing, seen = [], [], [], set()
     for name in names:
         if name.lower() in seen:
             continue
@@ -141,15 +162,22 @@ def main():
             parser.error('Expected owner/name')
         try:
             owner, slug = name.split('/')
-            sample = summarize(query(SAMPLE, owner=owner, name=slug)['repository'], since, args.min_stars)
-            if sample:
+            repo = query(SAMPLE, owner=owner, name=slug)['repository']
+            if not repo:
+                raise RuntimeError('Repository not found or inaccessible')
+            sample = summarize(repo, since, args.min_stars)
+            if sample is None:
+                skipped.append([name, exclusion_reason(repo, args.min_stars)])
+            else:
                 samples.append(sample)
+        except AuthenticationError:
+            raise
         except (RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError) as error:
             missing.append([name, str(error)[:240]])
             if 'rate limit' in str(error).lower():
                 break
-    print(json.dumps(dict(checked=now.isoformat(), since=since, min_stars=args.min_stars, errors=missing,
-                          samples=samples), ensure_ascii=False, indent=2))
+    print(json.dumps(dict(checked=now.isoformat(), since=since, min_stars=args.min_stars, attempted=len(seen),
+                          skipped=skipped, errors=missing, samples=samples), ensure_ascii=False, indent=2))
     return 0 if samples else 1
 
 
