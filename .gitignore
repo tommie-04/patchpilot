@@ -10,3 +10,4 @@ __pycache__/
 *.key
 .local/
 dist/
+evals/replay-100/raw/
