@@ -1,0 +1,129 @@
+--- a/client/src/main/java/org/apache/rocketmq/client/impl/producer/DefaultMQProducerImpl.java
++++ b/client/src/main/java/org/apache/rocketmq/client/impl/producer/DefaultMQProducerImpl.java
+@@ -642,35 +642,35 @@
+         int msgLen = msg.getBody() == null ? 1 : msg.getBody().length;
+         sendCallback.msgLen = msgLen;
+ 
++        if (isEnableBackpressureForAsyncMode) {
++            defaultMQProducer.acquireBackPressureForAsyncSendNumLock();
++            long costTime = System.currentTimeMillis() - beginStartTime;
++
++            isSemaphoreAsyncNumAcquired = timeout - costTime > 0
++                && semaphoreAsyncSendNum.tryAcquire(timeout - costTime, TimeUnit.MILLISECONDS);
++            sendCallback.isSemaphoreAsyncNumAcquired = isSemaphoreAsyncNumAcquired;
++            defaultMQProducer.releaseBackPressureForAsyncSendNumLock();
++            if (!isSemaphoreAsyncNumAcquired) {
++                sendCallback.onException(
++                    new RemotingTooMuchRequestException("send message tryAcquire semaphoreAsyncNum timeout"));
++                return;
++            }
++
++            defaultMQProducer.acquireBackPressureForAsyncSendSizeLock();
++            costTime = System.currentTimeMillis() - beginStartTime;
++
++            isSemaphoreAsyncSizeAcquired = timeout - costTime > 0
++                && semaphoreAsyncSendSize.tryAcquire(msgLen, timeout - costTime, TimeUnit.MILLISECONDS);
++            sendCallback.isSemaphoreAsyncSizeAcquired = isSemaphoreAsyncSizeAcquired;
++            defaultMQProducer.releaseBackPressureForAsyncSendSizeLock();
++            if (!isSemaphoreAsyncSizeAcquired) {
++                sendCallback.onException(
++                    new RemotingTooMuchRequestException("send message tryAcquire semaphoreAsyncSize timeout"));
++                return;
++            }
++        }
++
+         try {
+-            if (isEnableBackpressureForAsyncMode) {
+-                defaultMQProducer.acquireBackPressureForAsyncSendNumLock();
+-                long costTime = System.currentTimeMillis() - beginStartTime;
+-
+-                isSemaphoreAsyncNumAcquired = timeout - costTime > 0
+-                    && semaphoreAsyncSendNum.tryAcquire(timeout - costTime, TimeUnit.MILLISECONDS);
+-                sendCallback.isSemaphoreAsyncNumAcquired = isSemaphoreAsyncNumAcquired;
+-                defaultMQProducer.releaseBackPressureForAsyncSendNumLock();
+-                if (!isSemaphoreAsyncNumAcquired) {
+-                    sendCallback.onException(
+-                        new RemotingTooMuchRequestException("send message tryAcquire semaphoreAsyncNum timeout"));
+-                    return;
+-                }
+-
+-                defaultMQProducer.acquireBackPressureForAsyncSendSizeLock();
+-                costTime = System.currentTimeMillis() - beginStartTime;
+-
+-                isSemaphoreAsyncSizeAcquired = timeout - costTime > 0
+-                    && semaphoreAsyncSendSize.tryAcquire(msgLen, timeout - costTime, TimeUnit.MILLISECONDS);
+-                sendCallback.isSemaphoreAsyncSizeAcquired = isSemaphoreAsyncSizeAcquired;
+-                defaultMQProducer.releaseBackPressureForAsyncSendSizeLock();
+-                if (!isSemaphoreAsyncSizeAcquired) {
+-                    sendCallback.onException(
+-                        new RemotingTooMuchRequestException("send message tryAcquire semaphoreAsyncSize timeout"));
+-                    return;
+-                }
+-            }
+-
+             executor.submit(runnable);
+         } catch (RejectedExecutionException e) {
+             if (isEnableBackpressureForAsyncMode) {
+--- /dev/null
++++ b/client/src/test/java/org/apache/rocketmq/client/producer/AsyncBackpressureTest.java
+@@ -0,0 +1,60 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The ASF licenses this file to You under the Apache License, Version 2.0
++ * (the "License"); you may not use this file except in compliance with
++ * the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package org.apache.rocketmq.client.producer;
++
++import java.util.ArrayList;
++import java.util.List;
++import java.util.concurrent.RejectedExecutionException;
++import org.apache.rocketmq.common.message.Message;
++import org.apache.rocketmq.remoting.exception.RemotingTooMuchRequestException;
++import org.junit.Test;
++
++import static org.junit.Assert.assertEquals;
++import static org.junit.Assert.assertSame;
++import static org.junit.Assert.assertThrows;
++import static org.junit.Assert.assertTrue;
++import static org.junit.Assert.fail;
++
++public class AsyncBackpressureTest {
++
++    @Test
++    public void testTimeoutCallbackRejectionPropagatesOnce() {
++        DefaultMQProducer producer = new DefaultMQProducer("test-group");
++        producer.setEnableBackpressureForAsyncMode(true);
++        Message message = new Message("testTopic", new byte[] {1});
++        List<Throwable> failures = new ArrayList<>();
++        RejectedExecutionException rejection = new RejectedExecutionException("callback rejected");
++        SendCallback callback = new SendCallback() {
++            @Override
++            public void onSuccess(SendResult result) {
++                fail("Expected a backpressure timeout");
++            }
++
++            @Override
++            public void onException(Throwable e) {
++                failures.add(e);
++                throw rejection;
++            }
++        };
++
++        assertSame(rejection, assertThrows(RejectedExecutionException.class,
++            () -> producer.send(message, callback, 0L)));
++        assertEquals(1, failures.size());
++        assertTrue(failures.get(0) instanceof RemotingTooMuchRequestException);
++        assertTrue(failures.get(0).getMessage().contains("semaphoreAsyncNum"));
++    }
++}

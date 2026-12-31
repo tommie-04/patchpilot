@@ -13,7 +13,7 @@ SAMPLE = """query($owner:String!, $name:String!){
  nameWithOwner description url isPrivate isArchived isDisabled isFork defaultBranchRef{name}
  issues(first:20,states:OPEN,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{
  title url updatedAt author{__typename login} assignees(first:3){nodes{login}}
- labels(first:6){nodes{name}} comments(last:8){nodes{url createdAt authorAssociation author{__typename login}}}
+ labels(first:6){nodes{name}} comments(last:8){totalCount nodes{url createdAt authorAssociation author{__typename login}}}
  timelineItems(last:6,itemTypes:[CROSS_REFERENCED_EVENT]){nodes{... on CrossReferencedEvent{
  source{... on PullRequest{url state}}}}}
  }}
@@ -61,6 +61,9 @@ def summarize(repo, since):
         author = human(issue['author'])
         if not author or issue['updatedAt'] < since:
             continue
+        comments = issue['comments']
+        # Claims can come from ordinary contributors even when nobody is assigned.
+        discussion = [c['url'] for c in comments['nodes'] if human(c['author'])]
         responses = [dict(by=human(c['author']), url=c['url'], date=c['createdAt'])
                      for c in issue['comments']['nodes']
                      if c['authorAssociation'] in ('OWNER','MEMBER','COLLABORATOR')
@@ -70,7 +73,9 @@ def summarize(repo, since):
         issues.append(dict(title=issue['title'], url=issue['url'], updated=issue['updatedAt'],
                            labels=[l['name'] for l in issue['labels']['nodes']],
                            assigned=[a['login'] for a in issue['assignees']['nodes']],
-                           responses=responses, related_open_prs=refs))
+                           responses=responses, related_open_prs=refs,
+                           comment_count=comments['totalCount'],
+                           latest_human_comment=discussion[-1] if discussion else None))
     return dict(repo=repo['nameWithOwner'], description=repo['description'],
                 branch=(repo['defaultBranchRef'] or {}).get('name'), merges=merged, issues=issues)
 

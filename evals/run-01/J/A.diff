@@ -1,0 +1,46 @@
+--- a/scripts/judgesense_score.py
++++ b/scripts/judgesense_score.py
+@@ -205,6 +205,8 @@
+     ap.add_argument("--json", type=Path, default=None, help="also write JSON here")
+     args = ap.parse_args()
+ 
++    if args.bootstrap < 1:
++        ap.error("--bootstrap must be a positive integer")
+     if not args.predictions.exists():
+         raise SystemExit(f"no such file: {args.predictions}")
+     if args.predictions.is_dir():
+--- a/tests/test_scorer_empty_results.py
++++ b/tests/test_scorer_empty_results.py
+@@ -28,7 +28,7 @@
+         self.preds = self.root / "predictions.jsonl"
+         self.output = self.root / "report.json"
+ 
+-    def run_scorer(self, rows, *args):
++    def run_scorer(self, rows, *args, bootstrap="10"):
+         self.preds.write_text(
+             "\n".join(json.dumps(row) for row in rows), encoding="utf-8"
+         )
+@@ -41,7 +41,7 @@
+         )
+         return subprocess.run(
+             [sys.executable, "-c", code, str(SCORER), str(self.data),
+-             str(self.preds), "--bootstrap", "10", "--json", str(self.output), *args],
++             str(self.preds), "--bootstrap", bootstrap, "--json", str(self.output), *args],
+             capture_output=True, text=True, encoding="utf-8", check=False,
+         )
+ 
+@@ -52,6 +52,14 @@
+         self.assertIn(PAIR_ID, result.stderr)
+         self.assertNotIn("Traceback", result.stderr)
+         self.assertFalse(self.output.exists())
++
++    def test_nonpositive_bootstrap(self):
++        for count in ("0", "-1"):
++            with self.subTest(count=count):
++                result = self.run_scorer([{"pair_id": PAIR_ID}], bootstrap=count)
++                self.assertEqual(result.returncode, 2)
++                self.assertIn("--bootstrap must be a positive integer", result.stderr)
++                self.assertFalse(self.output.exists())
+ 
+     def test_empty_file(self):
+         self.assert_no_matches(self.run_scorer([]))

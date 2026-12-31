@@ -1,0 +1,4 @@
+{
+  "holdout": ["ReactiveX/RxPY#943", "simonw/datasette#3332", "CodeAbra/iai-personal-memory-engine#206"],
+  "repeat": ["apache/rocketmq#11805", "rq/rq#2724"]
+}

@@ -1,0 +1,23 @@
+# Evaluating PatchPilot
+
+| Area | Evidence |
+| --- | --- |
+| Discovery | [Field notes](field) on real repositories outside the replay cohort |
+| Contribution quality | [First paired replay](run-01/README.md) with six patches and an independent assessment |
+| Pending replay | [Frozen protocol](next/README.md) with three unseen tasks and two regressions |
+| Review and triage | [Practice cases](scenarios.md) for duplicate work, restraint and communication |
+
+Run offline checks from the repository root.
+
+```sh
+python3 -B evals/check_candidate.py
+python3 -B evals/test_discovery.py
+```
+
+## Field checks
+
+Rotate technologies and search routes. Exclude the pending cohort and tracked personal contributions. Record the date, question, sample scope, specific public evidence and what a contributor should do differently. Keep raw API payloads, credentials, personal details and upstream checkouts out of Git.
+
+Read the entire issue before suggesting ownership. Check the target branch, previous attempts, human review, and the current contributor policy. When possible verify one small claim in a disposable workspace. Never post to upstream during a trial. Describe missing evidence and false positives. A small sample does not establish a success rate.
+
+Change the skill only for a concrete failure or repeatable improvement. Add a regression check and rerun both commands. Keep field notes out of installed skills and preserve old comparison inputs. Never amend the frozen replay to flatter a later version.
