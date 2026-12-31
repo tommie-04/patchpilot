@@ -24,6 +24,24 @@ def pick(rows, **opts):
 
 
 class Gate(unittest.TestCase):
+    def test_range_and_explicit_count(self):
+        rows = [candidate(f'org/p{i}') for i in range(7)]
+        for size, gap in [(0, 3), (2, 1), (3, 0), (4, 0), (7, 0)]:
+            result = select(rows[:size], asof='2026-05-31')
+            self.assertEqual(len(result['choices']), min(size, 5))
+            self.assertEqual(result['shortfall'], gap)
+        self.assertEqual(select(rows[:3], asof='2026-05-31', count=5)['shortfall'], 2)
+
+    def test_invalid_cli_input(self):
+        import subprocess
+        script = Path(__file__).parents[1] / 'skills/patchpilot/scripts/shortlist.py'
+        for data in ('{', '{}', '{"samples": []}', '[null]'):
+            result = subprocess.run([sys.executable, str(script)], input=data,
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn('JSON array', result.stderr)
+            self.assertNotIn('Traceback', result.stderr)
+
     def test_count_and_names(self):
         rows = [candidate(f'o{i}/same') for i in range(8)]
         self.assertEqual(len(pick([rows[0]]+rows)),5)
@@ -51,7 +69,7 @@ class Gate(unittest.TestCase):
                        dict(work='overlap'),dict(repo='different/repo')]:
             self.assertFalse(pick([candidate(**change)]),change)
         self.assertEqual(pick([]),[])
-        self.assertEqual(select([],asof='2026-05-31')['shortfall'],5)
+        self.assertEqual(select([],asof='2026-05-31')['shortfall'],3)
 
     def test_best_opportunity_per_repo(self):
         self.assertEqual(pick([candidate(fit=1), candidate(fit=3)])[0]['fit'], 3)

@@ -161,6 +161,17 @@ class Signals(unittest.TestCase):
             self.assertEqual(mod.main(), 0)
         self.assertEqual(json.loads(out.getvalue())['skipped'], [['a/fork', 'fork']])
 
+    def test_expand_without_resampling(self):
+        args = ['discover.py', '--query', 'RAG', '--exclude-repo', 'A/old', '--limit', '1']
+        repo = dict(project(), nameWithOwner='a/new', stargazerCount=10)
+        with patch('shutil.which', return_value='gh'), patch.object(sys, 'argv', args), \
+                patch.object(mod, 'search_names', return_value=['a/old', 'a/new']), \
+                patch.object(mod, 'query', return_value={'repository': repo}) as request, \
+                redirect_stdout(StringIO()) as out:
+            self.assertEqual(mod.main(), 0)
+        request.assert_called_once_with(mod.SAMPLE, owner='a', name='new')
+        self.assertEqual(json.loads(out.getvalue())['attempted'], 1)
+
     def test_missing_gh_message(self):
         with patch('shutil.which', return_value=None), patch.object(sys, 'argv', ['discover.py', '--repo', 'a/b']), patch.object(mod, 'query') as query:
             with self.assertRaisesRegex(RuntimeError, 'Install.*gh auth login'):

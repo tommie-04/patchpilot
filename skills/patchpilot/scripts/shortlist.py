@@ -50,9 +50,10 @@ def reason(row, today, minimum, level, months, recent):
     return None
 
 
-def select(rows, *, asof, count=5, min_stars=10, months=3, recent_days=30, level=3):
+def select(rows, *, asof, count=None, min_stars=10, months=3, recent_days=30, level=3):
     today = date.fromisoformat(asof)
-    if count<1 or min(min_stars,months,recent_days)<0 or months>1200 or level not in (1,2,3):
+    minimum, limit = (3, 5) if count is None else (count, count)
+    if minimum < 1 or min(min_stars, months, recent_days) < 0 or months > 1200 or level not in (1, 2, 3):
         raise ValueError('Invalid selection options')
     def rank(x):
         return (-x['fit'], x['work'] != 'available', -x['stars'])
@@ -69,16 +70,33 @@ def select(rows, *, asof, count=5, min_stars=10, months=3, recent_days=30, level
             key = row['repo'].lower()
             if key not in eligible or rank(row) < rank(eligible[key]):
                 eligible[key] = row
-    ranked = sorted(eligible.values(),key=rank)
-    return dict(choices=ranked[:count],shortfall=max(0,count-len(ranked)),skipped=skipped)
+    ranked = sorted(eligible.values(), key=rank)
+    return dict(choices=ranked[:limit], shortfall=max(0, minimum - len(ranked)), skipped=skipped)
 
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--count', type=int, default=5)
-    p.add_argument('--min-stars', type=int, default=10)
-    p.add_argument('--months', type=int, default=3)
-    p.add_argument('--recent-days', type=int, default=30)
-    p.add_argument('--level', type=int, choices=(1,2,3), default=3)
-    result=select(json.load(sys.stdin),asof=datetime.now(timezone.utc).date().isoformat(),**vars(p.parse_args()))
-    print(json.dumps(result,ensure_ascii=False,indent=2))
+def main():
+    parser = argparse.ArgumentParser(
+        description="Read a JSON array of verified candidates from stdin and print choices, shortfall and skipped as JSON.",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    parser.add_argument('--count', type=int, help='exact target, omit for 3–5', default=argparse.SUPPRESS)
+    parser.add_argument('--min-stars', type=int, default=10, help='inclusive star minimum')
+    parser.add_argument('--months', type=int, default=3, help='maintenance must exceed this many calendar months')
+    parser.add_argument('--recent-days', type=int, default=30, help='maximum days since last activity')
+    parser.add_argument('--level', type=int, choices=(1, 2, 3), default=3, help='maximum difficulty')
+    options = vars(parser.parse_args())
+    if options.get('count', 1) < 1 or min(options['min_stars'], options['recent_days']) < 0 or not 0 <= options['months'] <= 1200:
+        parser.error('Use --count >= 1, --months 0..1200 and nonnegative stars and days.')
+    hint = 'Expected a JSON array of candidate objects on stdin. See references/evidence.md'
+    try:
+        rows = json.load(sys.stdin)
+    except json.JSONDecodeError as error:
+        parser.error(f'{hint} (line {error.lineno}, column {error.colno})')
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        parser.error(hint)
+    today = datetime.now(timezone.utc).date().isoformat()
+    print(json.dumps(select(rows, asof=today, **options), ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    main()

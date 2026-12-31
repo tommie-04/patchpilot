@@ -36,7 +36,7 @@ Use the [evidence schema](evidence.md) and `scripts/shortlist.py` for determinis
 
 ## Expand a short list
 
-Use 5 as the default cap and 3 as the minimum. An explicit count replaces both. When below the minimum, search later pages, vary terms, reverse-search issues and check other tasks in promising repositories. Track checked URLs and rejection reasons. Seek missing areas of the user’s interests. Stop when the minimum is met, both expanded routes yield no fresh leads, or access prevents verification. When short, report the gap to the minimum and the cause.
+Use 5 as the default cap and 3 as the minimum. An explicit count replaces both. When below the minimum, search later pages, vary terms, reverse-search issues and check other tasks in promising repositories. Track checked URLs and rejection reasons. Repeat `--exclude-repo owner/name` for previously sampled names and increase `--pages` or change terms so that new repositories enter the pool. Combine verified records across rounds before reranking. Seek missing areas of the user’s interests. Stop when the minimum is met, both expanded routes yield no fresh leads, or access prevents verification. When short, report the gap to the minimum and the cause.
 
 For an existing solution, identify the specific gap in tests, documentation or discussion and the decision new evidence could change. Exclude practice-only repetitions.
 

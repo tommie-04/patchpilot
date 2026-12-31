@@ -5,10 +5,10 @@ The optional helper checks dates, evidence completeness and filters after you re
 Run from the installed skill folder with a private temporary JSON array. Set checked to the UTC date of the live checks. Do not update a stale date without rechecking.
 
 ```sh
-python3 -B scripts/shortlist.py --count 5 --min-stars 10 --level 2 < candidates.json
+python3 -B scripts/shortlist.py --min-stars 10 --level 2 < candidates.json
 ```
 
-The script treats count as a cap and reports shortfall relative to that cap. For the default 3–5 range, use 5 as the cap and compute the user-facing gap as `max(0, 3 - len(choices))`. Three or four results meet the default. For an explicit count, pass it with `--count` and use the script’s shortfall. Follow the [expansion steps](discovery.md) before reporting a shortage.
+Read `choices` for ranked repositories and `skipped` for rejection reasons. By default the script returns up to five projects and `shortfall` counts how many are missing from three. Pass `--count N` only for an explicit target, including five. A positive gap triggers [another search](discovery.md). A valid empty array yields an empty list and a gap. Invalid input exits with status 2 and a diagnostic on stderr. The sampler’s JSON object is not a candidate array.
 
 Each object uses the following shape. This is a fictional historical example; for a live shortlist use newly verified dates and links. Use the [discovery gates](discovery.md) and apply user overrides supported by the script.
 

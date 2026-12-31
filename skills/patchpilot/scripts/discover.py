@@ -131,8 +131,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--query', action='append', default=[], help='public repo search, repeatable')
     parser.add_argument('--repo', action='append', default=[], help='owner/name, repeatable')
-    parser.add_argument('--days', type=int, default=180)
-    parser.add_argument('--limit', type=int, default=10)
+    parser.add_argument('--exclude-repo', action='append', default=[], metavar='OWNER/NAME',
+                        help='skip a previously checked repository before applying the limit, repeatable')
+    parser.add_argument('--days', type=int, default=180, help='activity window in days (1–365, default 180)')
+    parser.add_argument('--limit', type=int, default=10, help='maximum new repositories to sample (1–50, default 10)')
     parser.add_argument('--pages', type=int, choices=range(1,6), default=1)
     parser.add_argument('--min-stars', type=int, default=10, help='inclusive GitHub star minimum')
     args = parser.parse_args()
@@ -140,6 +142,10 @@ def main():
         parser.error('--min-stars must be nonnegative')
     if not (args.query or args.repo) or not 1 <= args.days <= 365 or not 1 <= args.limit <= 50:
         parser.error('Pass --query or --repo, days 1..365, limit 1..50')
+    for name in args.repo + args.exclude_repo:
+        if not re.fullmatch(r'[\w.-]+/[\w.-]+', name, re.ASCII):
+            parser.error('Expected owner/name')
+    excluded = {name.lower() for name in args.exclude_repo}
     if not shutil.which('gh'):
         raise RuntimeError('GitHub CLI (gh) not found. Install it from https://cli.github.com/ and run gh auth login.')
     now = dt.datetime.now(dt.timezone.utc)
@@ -153,7 +159,7 @@ def main():
     names = args.repo + [pool[i] for i in range(12 * args.pages) for pool in pools if i < len(pool)]
     samples, skipped, missing, seen = [], [], [], set()
     for name in names:
-        if name.lower() in seen:
+        if name.lower() in excluded or name.lower() in seen:
             continue
         if len(seen) == args.limit:
             break
