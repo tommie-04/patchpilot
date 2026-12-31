@@ -1,12 +1,12 @@
 # 🧭 PatchPilot
 
-[简体中文](README.md)
+[简体中文](README.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
 ## 🔎 What is PatchPilot?
 
-PatchPilot is an Agent Skill that matches your interests or skills to **five GitHub projects** and finds an open issue where you could help.
+PatchPilot is an Agent Skill that matches your interests or skills to **five GitHub projects by default** and finds an open issue where you could help.
 
-Defaults are ⭐ 10 or more, over three months of sustained maintenance and meaningful activity within 30 days. It checks discussions, merged outside contributions and existing claims. Set your own count and star minimum. Expect fewer results if evidence falls short. Each recommendation includes the contribution rules, a PR to learn from and a first experiment.
+Defaults are ⭐ 10 or more, over three months of sustained maintenance and meaningful activity within 30 days. It checks actual issues, substantive discussions, merged outside contributions, current claims and related PRs. Recommendations are read-only by default; follow the selected repository's rules before proposing a contribution. Set your own count and star minimum. Expect fewer results if evidence falls short. Each recommendation includes the contribution rules, a PR to learn from and a first experiment.
 
 💬 **Try this**
 
@@ -42,3 +42,5 @@ npx skills add tommie-04/patchpilot --skill patchpilot -g
 Select your agent, start a new session, and use `$patchpilot` in Codex or `/patchpilot` in Claude Code. Describe what you want to work on. Pick a recommendation by number or share a repository, issue or review link.
 
 Live discovery requires GitHub read access via a browser, connector or authenticated GitHub CLI. Installing the public skill does not require a GitHub login.
+
+Feedback and contributions are welcome. Original PatchPilot material is [MIT-licensed](LICENSE); upstream code in historical replays retains its [original licenses and attributions](THIRD_PARTY_NOTICES.md).

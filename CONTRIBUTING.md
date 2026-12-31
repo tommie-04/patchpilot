@@ -1,22 +1,36 @@
-# 参与 PatchPilot
+# 参与 PatchPilot · Contributing
 
-先描述一次失败的使用体验。欢迎中英文。请用公开链接或虚构最小例子，去掉个人资料、凭据、私有仓库名和完整对话。复现只读，避免到上游发测试消息。
+欢迎中英文 Issue 和 PR，包括漏掉的贡献机会、误判、安装问题、文档与流程改进。请用公开链接或虚构最小例子，去掉个人资料、凭据、私有仓库名和完整对话。实测时不要向上游发测试评论或 PR。
 
-1. 查找已有讨论。说明用户原话、日期、实际输出和哪条证据会改变判断。
-2. 对脚本先补会失败的测试。改提示时保留原输出，在相同输入下重试并记录差异。一个 PR 聚焦一个问题。
-3. 在根目录运行下面两项离线检查。写明结果、没覆盖的情况和 AI 参与范围。本人理解并核实后再提交。
+## 提交贡献
+
+1. 查找已有讨论，说明使用的 Skill 版本、输入、实际结果和预期结果。
+2. 对脚本先补能复现问题的测试；修改提示时保留原始输出，在相同输入下重试并记录差异。一个 PR 聚焦一个问题。
+3. 核对实际行为、测试和中英文文档；运行以下检查。如实说明结果、未覆盖的情况及 AI 参与范围。贡献者需理解并核实自己的改动。
 
 ```sh
 python3 -B -m unittest discover -s evals
 python3 -B evals/check_candidate.py
 ```
 
-## 升级
+请保持友善，遵守 [社区行为准则](CODE_OF_CONDUCT.md)。PatchPilot 原创内容采用 [MIT](LICENSE)，历史评测中引用的上游代码保留[原许可和版权](THIRD_PARTY_NOTICES.md)。只提交你有权贡献的内容。
 
-用 git pull --ff-only 更新干净的克隆。对比已安装的 patchpilot 目录，先将旧目录备份到 skills 目录之外，再从仓库执行 sh install.sh codex 或 sh install.sh claude。重开会话验证。安装器会保留不同的旧版本。回退时移走新目录，恢复备份。用 npx 安装的用户优先沿用原安装方式，检查符号链接再操作。
+## 安装与升级
+
+按 [README](README.md) 的方式安装。使用 npx 的用户可按原安装方式更新：
+
+```sh
+npx skills update patchpilot -g
+```
+
+如从 Git 克隆并使用 `install.sh`，先 `git pull --ff-only`，比较已安装目录，将旧版本备份至 skills 目录之外，再运行 `sh install.sh codex` 或 `sh install.sh claude`。重新打开会话验证。安装器会保留不同的旧版本；回退时移走新目录并恢复备份。
 
 ## 维护者发布检查
 
-- 在临时目录测试全新安装、重复安装、用户修改保护以及真实只读发现。记录候选 commit、可复现失败和未验证项。提示变更保留基线，修复按补丁版本、兼容功能按次版本、破坏性变化按主版本标记。
-- 当前私有开发历史含评测差异文件和保留样本。保持私有。公开前先由所有者确认许可证、第三方来源与发布范围，复核安装包和全部可见历史。使用独立的干净发布仓库，仅导出已审核的 Skill、安装器、双语说明、贡献指南和社区配置，带上可公开的测试并调整 CI。不得直接切换本仓库可见性。
-- 运行时脚本只依赖 Python 标准库，在线采样另需用户自己的 gh。不要把外部项目代码、评测原始数据、访谈或外部 Skill 正文放进分发包。当前未授予开源许可证。
+- 在临时目录验证干净安装、重复安装、已有用户修改保护及真实只读发现。记录候选 commit、失败案例和未验证项；保留冻结评测，区分修复、兼容功能与破坏性变化。
+- 仓库已公开。只发布完成审核的内容；未经许可的原始评测数据、外部代码、凭证、私人对话及未公开评测结果不得提交或打包。历史评测来源与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 安装目录为 `skills/patchpilot/`，运行时脚本仅依赖 Python 标准库，在线采样可使用用户自己的 GitHub CLI，或通过访问 GitHub 的其他只读途径。
+
+## English
+
+Issues and PRs in English or Chinese are welcome. Describe the skill revision, input, actual and expected behavior, and a public link or synthetic example. Avoid duplicates and upstream test posts. Keep changes focused; run the two offline checks above and state actual results, limitations and whether AI was used. Review and understand your contribution. Respect the code of conduct and third-party rights.

@@ -1,9 +1,8 @@
-## User-visible problem
-What went wrong? Link a public example or give a synthetic reproduction.
+## 问题 / Problem
+用户遇到什么问题？关联 Issue 或给出最小例子。
 
-## Change
-Explain the smallest useful change and one case that should stay unchanged.
+## 修改 / Change
+做了什么，哪些原行为应保持不变？
 
-## Verification
-Include the before/after result, checks run, limitations and AI assistance.
-Confirm that the example contains no private material or upstream test posts.
+## 验证 / Verification
+实际运行的检查、结果、未覆盖的情况及 AI 参与范围。请勿包含私人材料或向上游发测试消息。

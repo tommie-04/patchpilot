@@ -8,7 +8,7 @@ Run from the installed skill folder with a private temporary JSON array. Set che
 python3 -B scripts/shortlist.py --count 5 --min-stars 10 --level 2 < candidates.json
 ```
 
-Each object uses the following shape. The example is fictional.
+Each object uses the following shape. This is a fictional historical example; for a live shortlist use newly verified dates and links. The defaults are five projects, at least ten stars, over three calendar months of activity and a substantive event within 30 days. Override count, minimum stars, months, recency or difficulty only when requested.
 
 ```json
 [{
@@ -28,4 +28,4 @@ Each object uses the following shape. The example is fictional.
 }]
 ```
 
-Set level to 1 for a beginner-friendly check, 2 for a bounded engineering change or 3 for specialist work. Choose the user's highest comfortable level with --level. Fit is 1–3 based on skill match, reachable first step and project responsiveness. Higher is better. Stars break otherwise equal ties. Work can be available, proposal, or new-evidence when there is a verified gap in existing work. Use claimed or overlap to reject duplicates. Policy applies to the specific action. Mark uncertain cases unknown. Mark verified only after checking eligibility, links, dates, policy and current overlap. Use actual merged dates and distinct substantive changes. Exclude suspected manipulation. A successful helper run cannot replace human inspection.
+Set level to 1 for a beginner-friendly check, 2 for a bounded engineering change or 3 for specialist work. Choose the user's highest comfortable level with --level. Fit is 1–3 based on skill match, reachable first step and project responsiveness. Higher is better. The script filters by the user's chosen maximum difficulty, then ranks by fit, availability of direct work and stars, in that order. The agent still assesses task value and verifies the evidence. Work can be available, proposal, or new-evidence when there is a verified gap in existing work. Use claimed or overlap to reject duplicates. Policy applies to the specific action. Mark uncertain cases unknown. Mark verified only after checking eligibility, links, dates, policy and current overlap. Use actual merged dates and distinct substantive changes. Exclude suspected manipulation. A successful helper run cannot replace human inspection.

@@ -22,6 +22,6 @@ Review independently from the task description and final diff. Try to disprove t
 
 ## Prepare the handoff
 
-Check the base branch's CONTRIBUTING, AGENTS, PR template, AI disclosure, CLA/DCO and release-note requirements separately. Distinguish project rules from the pattern of nearby commits. Never attest or sign for the contributor. Use the local title style, describe why in the commit where requested, and use the PR body for user impact, cause, what changed and actual verification. Link the issue as required. Answer a reviewer's question before narrating the patch. Do not force a Conventional Commits prefix or a squash because a different repo uses one.
+Check the base branch's README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, AGENTS, PR template, AI disclosure, CLA/DCO and release-note requirements where applicable. Distinguish project rules from the pattern of nearby commits. Never attest or sign for the contributor. Use the local title style, describe why in the commit where requested, and use the PR body for user impact, cause, what changed and actual verification. Link the issue as required. Answer a reviewer's question before narrating the patch. Do not force a Conventional Commits prefix or a squash because a different repo uses one.
 
 Privately show one reproducible input, the owning symbol and one tradeoff. If the patch cannot be justified, offer the useful evidence instead. Never post drafts during an evaluation.

@@ -2,7 +2,7 @@
 
 > 帮你从 GitHub 找到真正适合动手的开源任务，并陪你完成复现、改码、提 PR 到回复 Review 的全流程 Agent Skill。
 
-[English](README.en.md) · [SKILL 入口](skills/patchpilot/SKILL.md) · [安装脚本](install.sh)
+[English](README.en.md) · [SKILL 入口](skills/patchpilot/SKILL.md) · [贡献指南](CONTRIBUTING.md) · [MIT](LICENSE)
 
 ---
 
@@ -12,7 +12,7 @@
 
 **PatchPilot** 希望帮你把这件事做扎实：
 
-- 🔍 **看真实活跃度，不止看 Star**：从 GitHub 挑选 **5 个**持续维护且有真实 Issue、PR 和社区交流的项目，排除已被认领、重复或缺少维护记录的仓库。
+- 🔍 **看真实活跃度，不止看 Star**：默认从 GitHub 挑选 **5 个**持续维护且有真实 Issue、PR 和社区交流的项目；筛掉已被认领或重复的任务。证据不足时如实少选。
 - 📜 **先懂规矩，再动手**：针对具体项目核查 `CONTRIBUTING`、贡献模板、AI Policy、CLA/DCO 与维护者讨论，并参考同仓库 **3–5 个类似已合并 PR** 再定方案。
 - 🛠️ **零经验也能上手**：只需说说你擅长或感兴趣的方向（没经验也没关系），它会给出难度适配的任务（Bug、功能、文档或测试均可）和第一步本地实验建议。
 - 🔒 **默认只读，边界清晰**：发现与评估阶段只读；评论、认领或开 PR 默认先给草稿，经你确认后再执行。
@@ -67,7 +67,7 @@ npx skills add tommie-04/patchpilot --skill patchpilot -g
 | ⏱️ **维护活跃度** | 实质维护跨度超过 **3 个自然月**（覆盖 ≥ 3 个不同月份），且近 30 天有进展 |
 | 🤝 **社区参与度** | 有真实 Issue、实质讨论或评审，以及外部贡献者的已合并 PR |
 | 📌 **任务可做性** | 核查正文、评论、指派和关联 PR，排除重复或已有人接手的工作 |
-| 📊 **排序优先级** | 能力适配度与任务价值 > 可直接动手验证的难度 > Star 数 |
+| 📊 **排序优先级** | 先看能力适配、任务价值和验证难度，再优先可直接着手的机会；Star 作为次要参考 |
 | 📚 **参考 PR** | 选定任务后，尽量参考同仓库 **3–5 个**类似的已合并 PR |
 | 🔐 **操作权限** | 发现阶段只读；评论、认领和开 PR 默认先出草稿，按你的授权执行 |
 
@@ -91,3 +91,5 @@ npx skills add tommie-04/patchpilot --skill patchpilot -g
 | `scripts/shortlist.py` | 对整理好的证据按数量、星数、日期和难度进行校验、筛选、排序与去重 |
 
 </details>
+
+欢迎通过 Issue 分享使用体验或提交改进。PatchPilot 原创内容采用 [MIT 许可证](LICENSE)，历史评测引用的上游代码保留[原许可证及归属声明](THIRD_PARTY_NOTICES.md)。
