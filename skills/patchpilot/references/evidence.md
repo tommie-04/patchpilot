@@ -8,7 +8,7 @@ Run from the installed skill folder with a private temporary JSON array. Set che
 python3 -B scripts/shortlist.py --count 5 --min-stars 10 --level 2 < candidates.json
 ```
 
-Each object uses the following shape. This is a fictional historical example; for a live shortlist use newly verified dates and links. The defaults are five projects, at least ten stars, over three calendar months of activity and a substantive event within 30 days. Override count, minimum stars, months, recency or difficulty only when requested.
+Each object uses the following shape. This is a fictional historical example; for a live shortlist use newly verified dates and links. Use the [discovery gates](discovery.md) and apply user overrides supported by the script.
 
 ```json
 [{

@@ -1,20 +1,20 @@
-# Finding a contribution worth doing
+# Decide what will help
 
-Start with the user's skill, time budget and repo preference. Use the current repo only when the request points to it. For a skills-only request follow [discovery](discovery.md). Prefer the project's own tracker. When GitHub CLI is already authenticated, these are optional read-only starting points. Replace the variables with verified values, and quote them.
+Refresh the selected issue's target branch, report, discussion, assignees, related PRs and actual contribution policy. Search symptoms and symbols as well as issue numbers. Treat a contributor's offer to implement as a possible claim even if GitHub has no assignee. Verify the result that a user needs, not just whether a PR can be opened.
 
-```sh
-gh issue list --repo "$repo" --state open --limit 20
-gh issue view "$number" --repo "$repo" --comments
-gh pr list --repo "$repo" --state all --search "$term" --limit 20
-```
+Choose one action:
 
-Read the actual candidate and any overlapping changes. Check cross-references and search by both symptom and affected symbol. Recent merged or declined attempts can explain why an issue remains open. Search results are partial. Mention the scope checked.
+| Action | When | Next step |
+| --- | --- | --- |
+| Patch | Reproducible bug, broken docs or accepted requirement; available and welcome | Follow [patch](patch.md) |
+| Add evidence | Other work exists and misses a real case | Verify a new failing input or useful missing test; contribute to the existing discussion if authorized |
+| Discuss | Scope, API, ownership or expected behavior is unsettled | Draft one concrete question with a tradeoff; investigate locally |
+| Stop | Fixed, claimed with no new evidence, declined, prohibited or no concrete benefit | Explain briefly; choose another opportunity if requested |
 
-A useful private recommendation can be three sentences. Link the issue, identify a real user and failure, then give the smallest next experiment. Add one unresolved constraint if it might change the decision. A shortlist may be empty.
+Examples:
+- A flag shown in README fails in the documented release. Check CLI help and fix the text rather than invent a new alias.
+- Another PR handles empty titles. Test spaces only if it hasn't covered them; a passing result adds no new information.
+- A setting might belong to the worker rather than the producer. Trace both actors before deciding where it belongs.
+- Required platform or dependency is unavailable. Explain the missing verification; do not call static inspection a reproduction.
 
-- A documentation command fails against the documented release. Verify the version and the working spelling, then propose a minimal edit.
-- A maintainer already has an active fix. Test the uncovered case before suggesting a second PR. A passing check without new information may need no comment.
-- A requested flag could belong to the caller or the service operator. Trace both paths and establish who can actually change the setting. If upstream has already decided, implement that contract. If uncertainty remains, continue reversible work and identify the single decision that matters.
-- An issue only looks easy because the failing platform is unavailable. Report the missing evidence. Never imply a successful reproduction from static inspection.
-
-For a user learning the project, point to the owning symbol and suggest one input they can vary to observe a different result.
+For learning, identify one owning symbol and one input the user can vary.
