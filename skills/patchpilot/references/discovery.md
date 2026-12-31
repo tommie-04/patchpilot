@@ -18,7 +18,7 @@ Count, star threshold and dates are user-adjustable. Do not relax genuine collab
 
 | Gate | Check |
 | --- | --- |
-| Count | 5 distinct repositories; exact shortfall if fewer qualify |
+| Count | 3–5 distinct repositories by default. An explicit count sets both minimum and maximum. |
 | Stars | At least 10; explicit minima are inclusive unless user says strictly greater |
 | Maintenance | Latest substantive activity within 30 days; earliest event strictly more than 3 calendar months before latest; intermediate evidence spanning at least 3 different months |
 | Community | Real issue, meaningful human exchange or review, externally authored merged PR |
@@ -33,6 +33,12 @@ Ignore bots, superficial dependency churn, isolated bursts and misleading popula
 - Specialist: select a subsystem, design question or measurable edge case.
 
 Use the [evidence schema](evidence.md) and `scripts/shortlist.py` for deterministic checking, deduplication and ranking. Prefer fit, task value, ability to verify and directly actionable work over stars. A passed helper result cannot verify facts or judgment.
+
+## Expand a short list
+
+Use 5 as the default cap and 3 as the minimum. An explicit count replaces both. When below the minimum, search later pages, vary terms, reverse-search issues and check other tasks in promising repositories. Track checked URLs and rejection reasons. Seek missing areas of the user’s interests. Stop when the minimum is met, both expanded routes yield no fresh leads, or access prevents verification. When short, report the gap to the minimum and the cause.
+
+For an existing solution, identify the specific gap in tests, documentation or discussion and the decision new evidence could change. Exclude practice-only repetitions.
 
 ## Return the shortlist
 

@@ -8,6 +8,8 @@ Run from the installed skill folder with a private temporary JSON array. Set che
 python3 -B scripts/shortlist.py --count 5 --min-stars 10 --level 2 < candidates.json
 ```
 
+The script treats count as a cap and reports shortfall relative to that cap. For the default 3–5 range, use 5 as the cap and compute the user-facing gap as `max(0, 3 - len(choices))`. Three or four results meet the default. For an explicit count, pass it with `--count` and use the script’s shortfall. Follow the [expansion steps](discovery.md) before reporting a shortage.
+
 Each object uses the following shape. This is a fictional historical example; for a live shortlist use newly verified dates and links. Use the [discovery gates](discovery.md) and apply user overrides supported by the script.
 
 ```json

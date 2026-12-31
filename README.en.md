@@ -12,8 +12,8 @@ Simply telling an agent *"find an open-source repo, fix an issue, and open a PR"
 
 **PatchPilot** helps you approach it the right way:
 
-- 🔍 **Real Activity Over Vanity Stars**: Selects **5** actively maintained GitHub projects by default with genuine issues, PRs, and community discussions—filtering out claimed or duplicate tasks, and returning fewer picks honestly when evidence falls short.
-- 📜 **Project-Specific Conventions First**: Checks each repo's `CONTRIBUTING` guide, templates, AI policy, CLA/DCO, and maintainer threads, and studies **3–5 similar merged PRs** before proposing a plan.
+- 🔍 **Real Activity Over Vanity Stars**: Selects **3–5** actively maintained GitHub projects by default with genuine issues, PRs, and community discussions—filtering out claimed or duplicate tasks, and returning fewer picks honestly when evidence falls short.
+- 📜 **Project-Specific Conventions First**: Checks each repo's `CONTRIBUTING` guide, templates, AI policy, CLA/DCO, and maintainer threads, and studies **3–5 similar merged PRs** to refine the initial plan.
 - 🛠️ **Beginner-Friendly & Skill-Matched**: Share what you know or what interests you (no prior experience required) to get tasks matched to your level—across bug fixes, features, docs, or tests—along with a concrete first local step.
 - 🔒 **Read-Only by Default**: Discovery and evaluation stay strictly read-only. Comments, issue claims, and PRs are drafted for your approval first.
 
@@ -62,7 +62,7 @@ All defaults can be overridden in plain language (e.g., *"only 2 repos, 1,000+ s
 
 | Setting | Default Behavior |
 | :--- | :--- |
-| 🎯 **Shortlist Size** | **5** distinct repositories (returns fewer and notes the gap if evidence is insufficient) |
+| 🎯 **Shortlist Size** | **3–5** distinct repositories. Expand the search below 3 and report any remaining shortfall. Override with an explicit count. |
 | ⭐ **Star Threshold** | **≥ 10** stars (customizable to any count, including 0) |
 | ⏱️ **Maintenance Span** | Substantive maintenance strictly exceeding **3 calendar months** (across ≥ 3 distinct months), with progress in the last 30 days |
 | 🤝 **Community Health** | Genuine issues, substantive discussions/reviews, and merged PRs from external contributors |
