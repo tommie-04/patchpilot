@@ -1,4 +1,0 @@
-interface:
-  display_name: "PatchPilot"
-  short_description: "Prepare focused upstream patches and review replies"
-  default_prompt: "Use $patchpilot to review my contribution against upstream requirements and suggest what to trim before submission."

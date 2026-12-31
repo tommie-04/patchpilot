@@ -2,7 +2,7 @@
 
 > An Agent Skill that helps you find genuinely approachable open-source tasks on GitHub—and guides you from reproduction and patching to opening a PR and replying to reviews.
 
-[简体中文](README.md) · [SKILL Entry](skills/patchpilot/SKILL.md) · [Contributing Guide](CONTRIBUTING.md) · [MIT](LICENSE)
+[简体中文](README.md) · [SKILL Entry](skills/patchpilot/SKILL.md) · [MIT](LICENSE)
 
 ---
 
@@ -92,4 +92,4 @@ Core files live under `skills/patchpilot/`:
 
 </details>
 
-Issues sharing your feedback or improvements are always welcome. Original PatchPilot content is licensed under the [MIT License](LICENSE); upstream code referenced in historical evaluations retains its [original licenses and attributions](THIRD_PARTY_NOTICES.md).
+Issues sharing your feedback or improvements are always welcome. PatchPilot is licensed under the [MIT License](LICENSE).

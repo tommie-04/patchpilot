@@ -1,2 +1,0 @@
-# Preserve unified diff context markers and original line endings.
-evals/run-01/**/*.diff -text -whitespace

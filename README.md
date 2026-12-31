@@ -2,7 +2,7 @@
 
 > 帮你从 GitHub 找到真正适合动手的开源任务，并陪你完成复现、改码、提 PR 到回复 Review 的全流程 Agent Skill。
 
-[English](README.en.md) · [SKILL 入口](skills/patchpilot/SKILL.md) · [贡献指南](CONTRIBUTING.md) · [MIT](LICENSE)
+[English](README.en.md) · [SKILL 入口](skills/patchpilot/SKILL.md) · [MIT](LICENSE)
 
 ---
 
@@ -92,4 +92,4 @@ npx skills add tommie-04/patchpilot --skill patchpilot -g
 
 </details>
 
-欢迎通过 Issue 分享使用体验或提交改进。PatchPilot 原创内容采用 [MIT 许可证](LICENSE)，历史评测引用的上游代码保留[原许可证及归属声明](THIRD_PARTY_NOTICES.md)。
+欢迎通过 Issue 分享使用体验或提交改进。PatchPilot 采用 [MIT 许可证](LICENSE)。
