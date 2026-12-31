@@ -58,6 +58,25 @@ class Signals(unittest.TestCase):
                         author=person("dev"), authorAssociation="NONE", url="comment")])
         self.assertEqual(mod.summarize(repo, '2026-01')['issues'][0]['possible_claims'], ['comment'])
 
+    def test_existing_patch_and_volunteer_hints(self):
+        repo = project()
+        issue = repo['issues']['nodes'][0]
+        examples = [
+            ("I have the patch ready.", True),
+            ("I’ve already fixed this locally.", True),
+            ("I can contribute a focused fix.", True),
+            ("I'd be interested in implementing this.", True),
+            ("I have a question about this patch.", False),
+            ("I don't have a fix.", False),
+            ("I would like to see a patch.", False),
+            ("I can reproduce this.", False),
+        ]
+        for body, expected in examples:
+            with self.subTest(body=body):
+                issue['bodyText'] = body
+                hints = mod.summarize(repo, '2026-01')['issues'][0]['possible_claims']
+                self.assertEqual(bool(hints), expected)
+
     def test_exclusions(self):
         for flag in ('isPrivate', 'isArchived', 'isDisabled', 'isFork', 'mirrorUrl'):
             self.assertIsNone(mod.summarize(dict(project(), **{flag: True}), '2026-01'))

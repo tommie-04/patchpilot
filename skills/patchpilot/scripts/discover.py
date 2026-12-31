@@ -55,9 +55,11 @@ def human(actor):
 # Highlight places to read. Absence of a match never clears an issue.
 CLAIM = re.compile(
     r"\bi(?:['’]d| would|['’]ll| will| am|['’]m| can| plan to)?\s+"
-    r"(?:(?:be )?happy to |like to |interested in )?"
-    r"(?:work(?:ing)? on|take (?:this|it)|submit|implement|open a (?:pr|pull request)|prototype|fix this)"
-    r"|\b(?:my fix|would you accept a (?:pr|pull request)|i have (?:a fix|implemented))\b"
+    r"(?:(?:be )?(?:happy to |interested in )|like to )?"
+    r"(?:work(?:ing)? on|take (?:this|it)|submit|implement(?:ing)?|open a (?:pr|pull request)|prototype|fix this)"
+    r"|\bi(?: have|['’]ve) (?:already )?(?:(?:a|the) (?:small )?(?:patch|fix)|implemented|fixed this locally)\b"
+    r"|\bi can contribute (?:a |an )?(?:\w+ ){0,2}(?:fix|patch|pr)\b"
+    r"|\b(?:my fix|would you accept a (?:pr|pull request))\b"
     r"|我(?:来|想|打算|准备|正在|愿意)(?:接|做|修|处理|提|实现|尝试)|/assign(?:-me| me)?\b", re.I)
 
 
