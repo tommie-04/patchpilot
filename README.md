@@ -19,48 +19,40 @@
 
 ---
 
-## 🚀 如何使用
+## 🚀 安装与使用
 
-> **前置要求**：本地需安装并登录 GitHub CLI（`gh auth login`）。
+### 🤖 方式一：直接让 Agent 安装并使用（推荐）
 
-### 1. 安装 Skill
+复制下面这段口令，发送给你的 Agent：
 
-**🤖 方式一：最简单——发给你的 Agent 自动安装**
+```text
+请安装这个 Skill，并按照它的流程帮我找到适合参与的开源项目：
+https://github.com/tommie-04/patchpilot
 
-复制下面这段话发给你的 Agent（Codex / Claude Code 等）：
-
-> 请从 `https://github.com/tommie-04/patchpilot` 克隆仓库，检查 `install.sh`，将 `skills/patchpilot` 安装到我当前使用的 Agent 并确认安装成功。如果已有本地修改，请保留。
-
-**⌨️ 方式二：使用 `npx skills`**
-
-```sh
-gh repo clone tommie-04/patchpilot
-cd patchpilot
-npx skills add ./skills/patchpilot -g
+我的情况：我熟悉 Python 和 AI Agent，希望找到能在本地复现的问题。
 ```
 
-**🛠️ 方式三：使用仓库自带脚本**
+最后一句可以换成你的技能、兴趣或要求。没有开源经验，也可以直接说「我想第一次参与开源」。
 
-```sh
-gh repo clone tommie-04/patchpilot
-cd patchpilot
+### ⌨️ 方式二：使用 npx 安装
 
-sh install.sh codex   # 安装到 Codex
-# 或
-sh install.sh claude  # 安装到 Claude Code
+如果已安装 Node.js，在终端运行：
+
+```bash
+npx skills add tommie-04/patchpilot --skill patchpilot -g
 ```
 
-### 2. 开始对话
+选择你的 Agent。安装完成后新开会话，Codex 用 `$patchpilot`，Claude Code 用 `/patchpilot`，告诉 Agent 你的需求。
 
-安装后**新开一个会话**：Codex 输入 **`$patchpilot`**，Claude Code 输入 **`/patchpilot`**。
+例如：
 
-💬 **试试这样问：**
-
-> 请用 PatchPilot 帮我找几个适合参与的开源项目。我熟悉 Python、Agent 和 RAG，希望项目至少有 1,000 个 Star，最好有能在周末本地复现的问题。
+> 我擅长 Java，帮我找 5 个至少 1,000 星、适合做功能贡献的项目。
 
 > 我没做过开源，帮我找 2 个不用 API Key、能在本地验证的小问题。
 
-选好后，接着说「**带我做第 2 个**」，或者直接发给它一个仓库 / Issue / Review 意见。PatchPilot 会重新核对状态，陪你复现问题、读懂源码、验证修改，再准备 PR 和评审回复。
+选中一个项目后，说「带我做第 2 个」，或直接提供仓库、Issue 或 Review 链接。
+
+> 在线发现项目需要 Agent 能读取 GitHub；可使用浏览器、GitHub 连接器或已登录的 GitHub CLI（`gh`）。安装公开 Skill 本身不需要登录 GitHub。
 
 ---
 
