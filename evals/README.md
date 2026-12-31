@@ -23,3 +23,5 @@ Read the entire issue before suggesting ownership. Check the target branch, prev
 Change the skill only for a concrete failure or repeatable improvement. Add a regression check and rerun both commands. Keep field notes out of installed skills and preserve old comparison inputs. Never amend the frozen replay to flatter a later version.
 
 [100 个仓库的方案与合并结果复盘](replay-100/README.md)（开发研究）
+
+[RC3 安装、线上发现与本地复现](field/2026-12-31-rc3.md)
