@@ -6,14 +6,15 @@ import re
 import subprocess
 import sys
 
-SEARCH = """query($q:String!){ search(query:$q,type:REPOSITORY,first:12){
+SEARCH = """query($q:String!, $cursor:String){ search(query:$q,type:REPOSITORY,first:12,after:$cursor){
+ pageInfo{hasNextPage endCursor}
  nodes{... on Repository{nameWithOwner isPrivate isFork isArchived}}}}"""
 SAMPLE = """query($owner:String!, $name:String!){
  repository(owner:$owner,name:$name){
- nameWithOwner stargazerCount description url isPrivate isArchived isDisabled isFork defaultBranchRef{name}
+ nameWithOwner stargazerCount description url isPrivate isArchived isDisabled isFork mirrorUrl defaultBranchRef{name}
  issues(first:20,states:OPEN,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{
- title url updatedAt author{__typename login} assignees(first:3){nodes{login}}
- labels(first:6){nodes{name}} comments(last:8){totalCount nodes{url createdAt authorAssociation author{__typename login}}}
+ title url bodyText updatedAt author{__typename login} assignees(first:3){nodes{login}}
+ labels(first:6){nodes{name}} comments(last:8){totalCount nodes{url bodyText createdAt authorAssociation author{__typename login}}}
  timelineItems(last:6,itemTypes:[CROSS_REFERENCED_EVENT]){nodes{... on CrossReferencedEvent{
  source{... on PullRequest{url state}}}}}
  }}
@@ -43,8 +44,17 @@ def human(actor):
         return actor['login']
 
 
+# Highlight places to read. Absence of a match never clears an issue.
+CLAIM = re.compile(
+    r"\bi(?:['’]d| would|['’]ll| will| am|['’]m| can| plan to)?\s+"
+    r"(?:(?:be )?happy to |like to |interested in )?"
+    r"(?:work(?:ing)? on|take (?:this|it)|submit|implement|open a (?:pr|pull request)|prototype|fix this)"
+    r"|\b(?:my fix|would you accept a (?:pr|pull request)|i have (?:a fix|implemented))\b"
+    r"|我(?:来|想|打算|准备|正在|愿意)(?:接|做|修|处理|提|实现|尝试)|/assign(?:-me| me)?\b", re.I)
+
+
 def summarize(repo, since, min_stars=0):
-    if not repo or any(repo[k] for k in ('isPrivate','isArchived','isDisabled','isFork')):
+    if not repo or repo.get("mirrorUrl") or any(repo[k] for k in ('isPrivate','isArchived','isDisabled','isFork')):
         return None
     if repo['stargazerCount'] < min_stars:
         return None
@@ -66,6 +76,8 @@ def summarize(repo, since, min_stars=0):
         comments = issue['comments']
         # Claims can come from ordinary contributors even when nobody is assigned.
         discussion = [c['url'] for c in comments['nodes'] if human(c['author'])]
+        claims = [c['url'] for c in [issue] + comments['nodes']
+                  if human(c['author']) and CLAIM.search(c.get('bodyText') or '')]
         responses = [dict(by=human(c['author']), url=c['url'], date=c['createdAt'])
                      for c in issue['comments']['nodes']
                      if c['authorAssociation'] in ('OWNER','MEMBER','COLLABORATOR')
@@ -75,25 +87,40 @@ def summarize(repo, since, min_stars=0):
         issues.append(dict(title=issue['title'], url=issue['url'], updated=issue['updatedAt'],
                            labels=[l['name'] for l in issue['labels']['nodes']],
                            assigned=[a['login'] for a in issue['assignees']['nodes']],
-                           responses=responses, related_open_prs=refs,
+                           possible_claims=claims, responses=responses, related_open_prs=refs,
                            comment_count=comments['totalCount'],
                            latest_human_comment=discussion[-1] if discussion else None))
     return dict(repo=repo['nameWithOwner'], stars=repo['stargazerCount'], description=repo['description'],
                 branch=(repo['defaultBranchRef'] or {}).get('name'), merges=merged, issues=issues)
 
 
+def search_names(term, pages):
+    names = []
+    variables = {'q': term}
+    for _ in range(pages):
+        result = query(SEARCH, **variables)['search']
+        names.extend(r['nameWithOwner'] for r in result['nodes']
+                     if r and not (r['isPrivate'] or r['isArchived'] or r['isFork']))
+        info = result['pageInfo']
+        if not info['hasNextPage'] or not info['endCursor']:
+            break
+        variables['cursor'] = info['endCursor']
+    return names
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--query', action='append', default=[], help='public repo search, repeatable')
     parser.add_argument('--repo', action='append', default=[], help='owner/name, repeatable')
-    parser.add_argument('--days', type=int, default=90)
+    parser.add_argument('--days', type=int, default=180)
     parser.add_argument('--limit', type=int, default=10)
-    parser.add_argument('--min-stars', type=int, default=0, help='inclusive GitHub star minimum')
+    parser.add_argument('--pages', type=int, choices=range(1,6), default=1)
+    parser.add_argument('--min-stars', type=int, default=10, help='inclusive GitHub star minimum')
     args = parser.parse_args()
     if args.min_stars < 0:
         parser.error('--min-stars must be nonnegative')
-    if not (args.query or args.repo) or not 1 <= args.days <= 365 or not 1 <= args.limit <= 20:
-        parser.error('Pass --query or --repo, days 1..365, limit 1..20')
+    if not (args.query or args.repo) or not 1 <= args.days <= 365 or not 1 <= args.limit <= 50:
+        parser.error('Pass --query or --repo, days 1..365, limit 1..50')
     now = dt.datetime.now(dt.timezone.utc)
     since = (now - dt.timedelta(days=args.days)).isoformat(timespec='seconds').replace('+00:00','Z')
     pools = []
@@ -101,10 +128,8 @@ def main():
         q = term + ' is:public archived:false fork:false pushed:>=' + since[:10]
         if args.min_stars:
             q += f' stars:>={args.min_stars}'
-        matches = query(SEARCH, q=q)['search']['nodes']
-        pools.append([r['nameWithOwner'] for r in matches if r and not
-                      (r['isPrivate'] or r['isArchived'] or r['isFork'])])
-    names = args.repo + [pool[i] for i in range(12) for pool in pools if i < len(pool)]
+        pools.append(search_names(q, args.pages))
+    names = args.repo + [pool[i] for i in range(12 * args.pages) for pool in pools if i < len(pool)]
     samples, missing, seen = [], [], set()
     for name in names:
         if name.lower() in seen:
@@ -121,6 +146,8 @@ def main():
                 samples.append(sample)
         except (RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError) as error:
             missing.append([name, str(error)[:240]])
+            if 'rate limit' in str(error).lower():
+                break
     print(json.dumps(dict(checked=now.isoformat(), since=since, min_stars=args.min_stars, errors=missing,
                           samples=samples), ensure_ascii=False, indent=2))
     return 0 if samples else 1

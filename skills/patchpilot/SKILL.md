@@ -1,6 +1,6 @@
 ---
 name: patchpilot
-description: Find 3–5 actively maintained GitHub projects and open contribution opportunities from a user's skills or interests. Guide issue selection, focused patches, testing, PR preparation and maintainer replies. 根据技术栈找活跃开源社区、筛选 Issue、指导贡献与评审回复。
+description: Find five actively maintained GitHub projects and open contribution opportunities from a user's skills or interests. Guide issue selection, focused patches, testing, PR preparation and maintainer replies. 根据技术栈找活跃开源社区、筛选 Issue、指导贡献与评审回复。
 ---
 
 # PatchPilot
@@ -9,7 +9,7 @@ Optimize for a useful outcome that a maintainer can verify quickly. Start at the
 
 ## Start from the request
 
-- **Skills or interests, no target** — read [discovery](references/discovery.md) and search across GitHub. A one-line description is enough. Return 3–5 evidence-backed projects when available, including work to do, rules, reference PRs and a first experiment. Consider GitHub stars as one signal alongside fit and real collaboration. Honor explicit star thresholds, with no default minimum. Do not default to the current checkout.
+- **Skills or interests, no target** — read [discovery](references/discovery.md) and search across GitHub. A one-line description is enough. Default to five verified projects, ≥10 stars, substantive maintenance spanning more than three calendar months and activity within 30 days. Honor explicit overrides. Include a genuine opportunity, current rules, reference PR and first step. Report shortages. Beginners need no résumé or stated strengths. Do not default to the current checkout.
 - **User picks a recommendation** — carry forward that project and opportunity. Refresh availability, then guide the user through the first concrete step. Respect requests to learn one step at a time.
 - **Named repo, issue, diff or review** — skip the shortlist and help with that task.
 

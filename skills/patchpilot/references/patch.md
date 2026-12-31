@@ -6,7 +6,7 @@ Use this after selection. Keep working notes private. For an ordinary fix aim fo
 
 Name the actor, observed result, intended result and the nearest behavior that must not change. Trace the input into the owning layer. Check the target branch, version, OS and smallest failing configuration. Write down your first proposed edit and a falsifier. A report can correctly identify a symptom while misidentifying its owner.
 
-For an intermittent failure, capture a failed run, timing and shared state before changing a timeout. For integrations separate provider behavior from the wrapper. For UI and async changes exercise a second transition such as switch back, retry, cancel or close. For compatibility issues verify the version and defaults that existing users actually have.
+For an intermittent failure, capture a failed run, timing and shared state before changing a timeout. For integrations separate provider behavior from the wrapper. For UI and async changes exercise a second transition such as switch back, retry, cancel or close. If the report says waiting is unnecessary, try restarting while an earlier write is pending. For migrations compare adapting the old API with retiring it under the project’s compatibility policy. For compatibility issues verify the version and defaults that existing users actually have.
 
 ## Calibrate to this repository
 

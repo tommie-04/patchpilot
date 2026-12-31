@@ -29,8 +29,32 @@ def project():
 
 
 class Signals(unittest.TestCase):
+    def test_search_pagination_and_failure(self):
+        from unittest.mock import patch
+        def page(name, cursor):
+            return {'search': {'nodes': [dict(nameWithOwner=name, isPrivate=False,
+                       isArchived=False,isFork=False)], 'pageInfo': {'endCursor':cursor,'hasNextPage':bool(cursor)}}}
+        with patch.object(mod, 'query', side_effect=[page('a/lib','C'),page('b/lib',None)]) as call:
+            self.assertEqual(mod.search_names("RAG",2), ['a/lib','b/lib'])
+            self.assertEqual(call.call_args.kwargs['cursor'],'C')
+        with patch.object(mod,'query',side_effect=RuntimeError('offline')):
+            with self.assertRaises(RuntimeError):
+                mod.search_names('RAG',2)
+
+    def test_authorship_even_without_assignment(self):
+        repo = project()
+        i = repo['issues']['nodes'][0]
+        i.update(assignees=dict(nodes=[]), timelineItems=dict(nodes=[]), comments=dict(totalCount=0, nodes=[]))
+        for text in ("I'd be happy to submit a small documentation PR", "I’d be happy to work on this once ready", "Would you accept a PR for this?", "我打算提一个 PR"):
+            i['bodyText'] = text
+            self.assertEqual(mod.summarize(repo, '2026-01')['issues'][0]['possible_claims'], ['i'])
+        i['bodyText'] = 'I would like to see a fix'
+        i['comments'] = dict(totalCount=1, nodes=[dict(bodyText="I'd like to take this on",
+                        author=person("dev"), authorAssociation="NONE", url="comment")])
+        self.assertEqual(mod.summarize(repo, '2026-01')['issues'][0]['possible_claims'], ['comment'])
+
     def test_exclusions(self):
-        for flag in ('isPrivate', 'isArchived', 'isDisabled', 'isFork'):
+        for flag in ('isPrivate', 'isArchived', 'isDisabled', 'isFork', 'mirrorUrl'):
             self.assertIsNone(mod.summarize(dict(project(), **{flag: True}), '2026-01'))
 
     def test_star_minimum(self):

@@ -1,0 +1,72 @@
+"""Behavior checks for the optional evidence gate, not tests of model judgment."""
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'skills/patchpilot/scripts'))
+from shortlist import select
+
+
+def candidate(name='org/repo', **changes):
+    url = f'https://github.com/{name}'
+    item = dict(repo=name, stars=10, checked='2026-05-31', level=1, fit=2,
+                activity=[['2026-02-27',url+'/pull/1'],['2026-04-03',url+'/pull/2'],
+                          ['2026-05-31',url+'/pull/3']],
+                rules=url+'/blob/main/CONTRIBUTING.md', issue=url+'/issues/5',
+                external_pr=url+'/pull/3', exchange=url+'/issues/5#issuecomment-123',
+                work='available', policy='allowed', verified=True, human_activity=True,
+                experiment='Reproduce the example and compare the output')
+    item.update(changes)
+    return item
+
+
+def pick(rows, **opts):
+    return select(rows, asof='2026-05-31', **opts)['choices']
+
+
+class Gate(unittest.TestCase):
+    def test_count_and_names(self):
+        rows = [candidate(f'o{i}/same') for i in range(8)]
+        self.assertEqual(len(pick([rows[0]]+rows)),5)
+        self.assertEqual(len(pick(rows,count=7)),7)
+        self.assertEqual(len(pick(rows,count=1)),1)
+        self.assertEqual(len(pick(rows[:2])),2)
+        self.assertEqual(len(pick([rows[0],candidate('O0/SAME')])),1)
+
+    def test_calendar_boundary_and_recency(self):
+        row = candidate()
+        self.assertTrue(pick([row]))
+        row['activity'][0][0]='2026-02-28'
+        self.assertFalse(pick([row]))
+        row['activity'][0][0]='2026-01-29'
+        row['activity'][1][0]='2026-03-15'
+        row['activity'][-1][0]='2026-04-30'
+        self.assertFalse(pick([row]))
+        self.assertTrue(pick([row],recent_days=32))
+        self.assertFalse(pick([candidate(activity=[])]))
+
+    def test_blocks_and_noise(self):
+        for change in [dict(work='claimed'),dict(policy='blocked'),dict(policy='unknown'),
+                       dict(human_activity=False),dict(verified=False),dict(stars=9),
+                       dict(external_pr=''),dict(exchange=''),dict(checked='2026-05-25'),
+                       dict(work='overlap'),dict(repo='different/repo')]:
+            self.assertFalse(pick([candidate(**change)]),change)
+        self.assertEqual(pick([]),[])
+        self.assertEqual(select([],asof='2026-05-31')['shortfall'],5)
+
+    def test_best_opportunity_per_repo(self):
+        self.assertEqual(pick([candidate(fit=1), candidate(fit=3)])[0]['fit'], 3)
+        self.assertFalse(pick([candidate(level=True), candidate(fit=True)]))
+        self.assertFalse(pick([candidate(rules="https://")]))
+
+    def test_personas(self):
+        rows=[candidate('a/deep',level=3,stars=15000,fit=3),
+              candidate('b/docs',level=1,fit=1),candidate('c/code',level=2,fit=2)]
+        for skill,first in [(1,'b/docs'),(2,'c/code'),(3,'a/deep')]:
+            self.assertEqual(pick(rows,level=skill)[0]['repo'], first)
+        self.assertEqual(pick(rows,min_stars=10000,level=3)[0]['repo'],'a/deep')
+        self.assertTrue(pick([candidate(stars=0)],min_stars=0))
+        self.assertEqual(pick([candidate('o/big',stars=999999,fit=1),candidate()])[0]['repo'],'org/repo')
+
+
+if __name__ == '__main__':
+    unittest.main()
