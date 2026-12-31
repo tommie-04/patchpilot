@@ -1,0 +1,13 @@
+{
+  "repo": "ikatson/rqbit",
+  "number": 664,
+  "created": "2026-09-12T14:10:52Z",
+  "edited": null,
+  "opened": "2026-09-28T18:45:00Z",
+  "language": "Rust",
+  "id": 34,
+  "source_hash": "03d5ac93a8b9f29cf279f8454d797483ce9cc348b4a6bb7c266c78500ecb2771",
+  "subject": "fix: Keep DHT receiving after Windows UDP reset",
+  "approach": "仅将可恢复的 Windows 接收错误转为继续读取",
+  "check": "模拟 10054 后再接收一包"
+}

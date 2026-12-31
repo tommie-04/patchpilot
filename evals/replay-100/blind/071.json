@@ -1,0 +1,13 @@
+{
+  "repo": "torch-spyre/torch-spyre",
+  "number": 686,
+  "created": "2026-02-20T18:01:41Z",
+  "edited": null,
+  "opened": "2026-03-25T17:06:20Z",
+  "language": "Python",
+  "id": 71,
+  "source_hash": "0e83a495253d0049f413e0e3b45caee0ce1d33be8e0212863565308206a1166a",
+  "subject": "refactor: Lower Restickify through dldsc",
+  "approach": "按后端支持的能力迁移数据描述路径",
+  "check": "核对生成描述和张量结果"
+}

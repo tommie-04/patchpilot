@@ -1,0 +1,13 @@
+{
+  "repo": "delta-io/delta-rs",
+  "number": 1773,
+  "created": "2023-10-26T01:56:01Z",
+  "edited": null,
+  "opened": "2026-04-25T01:10:18Z",
+  "language": "Rust",
+  "id": 98,
+  "source_hash": "44de3757dab32dd914b154e83f7397dc2f1354e055d7857b8bc0f1555a80a638",
+  "subject": "test: Cover log cleanup with a fake store",
+  "approach": "注入可控对象列表并捕获删除集合",
+  "check": "截止时间前后及保留版本边界"
+}

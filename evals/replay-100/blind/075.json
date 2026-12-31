@@ -1,0 +1,13 @@
+{
+  "repo": "maximhq/bifrost",
+  "number": 2288,
+  "created": "2026-03-25T15:58:58Z",
+  "edited": null,
+  "opened": "2026-03-25T17:25:11Z",
+  "language": "Go",
+  "id": 75,
+  "source_hash": "c88ffa86b135919880b591d586558c0a87216e34146fd555f2ec612d6acbcbee",
+  "subject": "fix: Route global Vertex Gemini embeddings correctly",
+  "approach": "检查全局区域端点构造，区分返回 HTML 与合法嵌入响应",
+  "check": "模拟全局和地区地址并核对响应解析"
+}

@@ -1,0 +1,13 @@
+{
+  "repo": "AvaloniaUI/Avalonia",
+  "number": 20981,
+  "created": "2026-03-25T08:40:20Z",
+  "edited": null,
+  "opened": "2026-03-25T14:03:04Z",
+  "language": "C#",
+  "id": 80,
+  "source_hash": "2c2c79ec9fff17334b5ae435c3592c820794faf778e9f6bd172b5e8d31216c4f",
+  "subject": "fix: Preview controls with design dimensions",
+  "approach": "预览加载时应用设计宽高并隔离运行时布局",
+  "check": "对照设置与未设置设计值的控件"
+}

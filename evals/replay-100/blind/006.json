@@ -1,0 +1,13 @@
+{
+  "repo": "oils-for-unix/oils",
+  "number": 2653,
+  "created": "2026-01-24T23:12:07Z",
+  "edited": "2026-01-24T23:36:39Z",
+  "opened": "2026-01-25T20:59:09Z",
+  "language": "Python",
+  "id": 6,
+  "source_hash": "ce91055b3ce755b98ed78f0c54ce32542368c14e18b4d3de41be6120588a9f8a",
+  "subject": "build: Support arm64 in the zsh build",
+  "approach": "更新依赖构建时的架构识别脚本",
+  "check": "对比 aarch64 和 x86 构建"
+}

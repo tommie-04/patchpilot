@@ -1,0 +1,13 @@
+{
+  "repo": "apache/arrow-rs",
+  "number": 11263,
+  "created": "2026-09-28T18:50:11Z",
+  "edited": null,
+  "opened": "2026-09-28T18:52:41Z",
+  "language": "Rust",
+  "id": 33,
+  "source_hash": "109d3f87fca11440a485e47c9906b023ae50ac14950399d45a2939636993d351",
+  "subject": "fix: Keep unknown column distinct counts unknown",
+  "approach": "累计列级统计时持久化未知状态",
+  "check": "混用两种写法跨页刷新与单批对照"
+}

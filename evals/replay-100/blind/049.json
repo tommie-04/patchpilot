@@ -1,0 +1,13 @@
+{
+  "repo": "dbt-labs/docs.getdbt.com",
+  "number": 9770,
+  "created": "2026-08-08T17:13:16Z",
+  "edited": "2026-08-08T18:17:37Z",
+  "opened": "2026-09-28T15:32:35Z",
+  "language": "JavaScript",
+  "id": 49,
+  "source_hash": "95911b8dc16f00532d06daa0e1783214ad51e301c883bba832e1f02587a5c4cb",
+  "subject": "docs: Render dynamic values in code examples",
+  "approach": "沿用文档系统支持的变量渲染方式",
+  "check": "构建后核对代码块与复制内容"
+}

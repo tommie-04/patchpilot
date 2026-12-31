@@ -1,0 +1,13 @@
+{
+  "repo": "spacetelescope/jwst",
+  "number": 10343,
+  "created": "2026-03-16T21:28:43Z",
+  "edited": null,
+  "opened": "2026-03-25T15:44:20Z",
+  "language": "Python",
+  "id": 73,
+  "source_hash": "956a12113cb3679ec60d3aff5d12b1c08e315e5a03688bda7aa810aa0ba977fc",
+  "subject": "test: Isolate source catalog tests from apcorr deliveries",
+  "approach": "固定参考数据或模拟查询返回",
+  "check": "不同外部参考版本下断言一致"
+}

@@ -1,0 +1,13 @@
+{
+  "repo": "libjxl/jxl-rs",
+  "number": 610,
+  "created": "2026-01-02T14:41:16Z",
+  "edited": null,
+  "opened": "2026-01-23T07:58:03Z",
+  "language": "Rust",
+  "id": 22,
+  "source_hash": "5a8e8afd3739849dc0306b482b975aa7be40ff861642781cd726a24d0a64f34b",
+  "subject": "fix: Seed noise for each upsampling subdivision",
+  "approach": "按子区坐标独立初始化噪声",
+  "check": "对照参考输出检查倍率 1、2 和 4"
+}

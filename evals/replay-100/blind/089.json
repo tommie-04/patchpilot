@@ -1,0 +1,13 @@
+{
+  "repo": "activist-org/activist",
+  "number": 2114,
+  "created": "2026-04-25T13:34:55Z",
+  "edited": null,
+  "opened": "2026-04-25T15:43:28Z",
+  "language": "TypeScript",
+  "id": 89,
+  "source_hash": "a0e3a430b028296f073161efb1a189aea3f8d6d8bb24f1217d1f62409fa138de",
+  "subject": "ci: Scope missing translation key detection",
+  "approach": "给 i18n 检查传入真实源目录",
+  "check": "已用键与缺失键分别触发预期结果"
+}

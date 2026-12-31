@@ -1,0 +1,13 @@
+{
+  "repo": "microsoft/aspire",
+  "number": 14113,
+  "created": "2026-01-24T19:08:38Z",
+  "edited": null,
+  "opened": "2026-01-24T19:23:05Z",
+  "language": "C#",
+  "id": 27,
+  "source_hash": "e7adc2d5ad76f0a8d183a12a57eb41dcdba2dc666254e6f3f3ac570c1b94dc82",
+  "subject": "test: Use the CI registry for SDK validation",
+  "approach": "调整多语言 Redis 测试夹具的镜像来源",
+  "check": "逐 SDK 检查实际解析出的 registry"
+}

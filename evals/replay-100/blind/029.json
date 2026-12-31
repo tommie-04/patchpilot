@@ -1,0 +1,13 @@
+{
+  "repo": "umbraco/Umbraco-CMS",
+  "number": 21507,
+  "created": "2026-01-23T13:59:08Z",
+  "edited": null,
+  "opened": "2026-01-23T14:05:53Z",
+  "language": "C#",
+  "id": 29,
+  "source_hash": "3de6b5302bfdd15940366de9c7c40a92aff3b9774692177fb8a9f741102f261c",
+  "subject": "fix: Keep polling paused across interval changes",
+  "approach": "把轮询状态与定时间隔分开更新",
+  "check": "暂停后修改间隔不发请求，恢复时只有一个定时器"
+}

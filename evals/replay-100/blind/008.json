@@ -1,0 +1,13 @@
+{
+  "repo": "npmx-dev/npmx.dev",
+  "number": 52,
+  "created": "2026-01-24T23:28:31Z",
+  "edited": null,
+  "opened": "2026-01-25T15:37:07Z",
+  "language": "TypeScript",
+  "id": 8,
+  "source_hash": "43f298225bdf465843bd481fca62069f77e28ecf7dc0828d29518963c95583e0",
+  "subject": "docs: Link to the dependency inspector",
+  "approach": "在包详情提供带包名的外链",
+  "check": "核对带作用域包链接的编码"
+}

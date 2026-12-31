@@ -1,0 +1,13 @@
+{
+  "repo": "rust-lang/rust-clippy",
+  "number": 16462,
+  "created": "2026-01-25T16:40:32Z",
+  "edited": "2026-01-25T16:41:03Z",
+  "opened": "2026-01-25T18:06:56Z",
+  "language": "Rust",
+  "id": 13,
+  "source_hash": "fd6d3ac46dd5ab65ebc44f4925cc2c6d38261438994e921cebbe7d5ffff7369c",
+  "subject": "fix: Account for short circuit paths in never_loop",
+  "approach": "控制流分析保留布尔右侧未求值的分支",
+  "check": "对比短路 break 和无条件 break 的 lint"
+}

@@ -1,0 +1,13 @@
+{
+  "repo": "SubtitleEdit/subtitleedit",
+  "number": 10421,
+  "created": "2026-03-25T12:45:15Z",
+  "edited": null,
+  "opened": "2026-03-25T13:13:56Z",
+  "language": "C#",
+  "id": 81,
+  "source_hash": "54389b900d893deea3f9bbcdba56037465e88067a35eaa710c31bf98c510bd00",
+  "subject": "fix: Keep portable startup out of AppData",
+  "approach": "先判断便携模式再初始化目录",
+  "check": "干净环境启动便携版无目录副作用"
+}

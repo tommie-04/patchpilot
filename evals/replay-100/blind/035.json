@@ -1,0 +1,13 @@
+{
+  "repo": "esbmc/esbmc",
+  "number": 3431,
+  "created": "2026-01-23T18:55:54Z",
+  "edited": null,
+  "opened": "2026-01-25T18:06:20Z",
+  "language": "C++",
+  "id": 35,
+  "source_hash": "38356a62a27f77bbc60c072640f8261378dbcda31deddce33925db0afba33c21",
+  "subject": "feat: Convert TypedDict declarations",
+  "approach": "识别类型声明并沿用映射访问语义",
+  "check": "最小示例与普通字典比较转换结果"
+}

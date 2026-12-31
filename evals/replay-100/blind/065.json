@@ -1,0 +1,13 @@
+{
+  "repo": "NixOS/nix",
+  "number": 15334,
+  "created": "2026-02-25T15:39:34Z",
+  "edited": "2026-02-25T17:43:23Z",
+  "opened": "2026-02-25T20:50:10Z",
+  "language": "C++",
+  "id": 65,
+  "source_hash": "c42a80f1aa8eb8454c396dcb4aad01bd8b9185816de42628e754547c0baaba3d",
+  "subject": "fix: Restore the patsh flake regression check",
+  "approach": "核对固定版本输入与兼容路径差异",
+  "check": "在回归夹具复现并对照前一版本"
+}

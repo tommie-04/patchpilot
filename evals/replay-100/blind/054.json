@@ -1,0 +1,13 @@
+{
+  "repo": "oven-sh/bun",
+  "number": 27428,
+  "created": "2026-02-25T18:55:21Z",
+  "edited": null,
+  "opened": "2026-02-25T19:03:37Z",
+  "language": "Rust",
+  "id": 54,
+  "source_hash": "ef5d3169ce9747f00896adefe440359c709fc411e2f994cf2209d51ac6f4e461",
+  "subject": "fix: Preserve async context for stream completion",
+  "approach": "在注册回调时捕获上下文并在完成时恢复",
+  "check": "两个并行流分别读到自己的上下文"
+}

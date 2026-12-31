@@ -1,0 +1,13 @@
+{
+  "repo": "UNIkeEN/SJMCL",
+  "number": 1565,
+  "created": "2026-04-25T06:32:13Z",
+  "edited": null,
+  "opened": "2026-04-25T14:38:44Z",
+  "language": "TypeScript",
+  "id": 91,
+  "source_hash": "9ba673b30fcd0a0c1143d3dca98000ecaf752dc97351839166e3f45b0ad61dc0",
+  "subject": "fix: Default to an 854 by 480 launch window",
+  "approach": "更新新安装的缺省窗口大小，保留用户覆盖",
+  "check": "新旧配置分别核对启动参数"
+}

@@ -1,0 +1,13 @@
+{
+  "repo": "mlflow/mlflow",
+  "number": 21141,
+  "created": "2026-02-25T22:27:17Z",
+  "edited": null,
+  "opened": "2026-02-25T22:52:27Z",
+  "language": "Python",
+  "id": 46,
+  "source_hash": "00ba89f2ff9c74f6326102edb4117fda1bf79b0607c3038099becf0f0df67bb0",
+  "subject": "docs: Use the supported prompt formatting API",
+  "approach": "把预览中的示例改成实际 SDK 方法",
+  "check": "生成带变量的示例并核对调用"
+}

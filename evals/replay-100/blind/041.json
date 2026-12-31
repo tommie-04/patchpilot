@@ -1,0 +1,13 @@
+{
+  "repo": "ddnet/ddnet",
+  "number": 11673,
+  "created": "2026-01-24T15:19:25Z",
+  "edited": null,
+  "opened": "2026-01-24T16:45:14Z",
+  "language": "C++",
+  "id": 41,
+  "source_hash": "fd124f1cca3ff1930489255997f1a6ad0b459fe730511992906b70974e27e47d",
+  "subject": "fix: Refresh map records on player join",
+  "approach": "在加载玩家成绩后更新当前地图最优值",
+  "check": "更快和更慢的玩家加入时检查记录"
+}

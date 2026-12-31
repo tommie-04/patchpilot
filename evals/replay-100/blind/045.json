@@ -1,0 +1,13 @@
+{
+  "repo": "OWASP/cornucopia",
+  "number": 2374,
+  "created": "2026-02-25T14:10:15Z",
+  "edited": "2026-02-25T14:21:11Z",
+  "opened": "2026-02-25T23:02:01Z",
+  "language": "Python",
+  "id": 45,
+  "source_hash": "abbe7f8ea114b9305e69b345e9ed52b7e3bc2204edd0a74484a752053fa8f5cf",
+  "subject": "fix: Reject blank translation values",
+  "approach": "判空前去除首尾空白",
+  "check": "空格、换行与含文字标签对照"
+}

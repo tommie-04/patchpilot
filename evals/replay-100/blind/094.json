@@ -1,0 +1,13 @@
+{
+  "repo": "salazarsebas/cougr",
+  "number": 120,
+  "created": "2026-04-22T08:07:03Z",
+  "edited": null,
+  "opened": "2026-04-25T19:13:24Z",
+  "language": "Rust",
+  "id": 94,
+  "source_hash": "551a685f2eebe2516a528a2359af4bb498bc4838744dea5e0f38805fee3240b1",
+  "subject": "build: Use the published crate in both examples",
+  "approach": "将示例依赖改为发布版本并同步锁文件",
+  "check": "独立目录构建两个示例"
+}

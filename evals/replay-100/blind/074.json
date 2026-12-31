@@ -1,0 +1,13 @@
+{
+  "repo": "inference-sim/inference-sim",
+  "number": 802,
+  "created": "2026-03-20T20:14:38Z",
+  "edited": null,
+  "opened": "2026-03-25T19:54:40Z",
+  "language": "Go",
+  "id": 74,
+  "source_hash": "5547dc2fa8669eb39a052e4603c96566fbf94c1ab0d4b126d88d1c529a299eb9",
+  "subject": "feat: Model bandwidth sharing across concurrent KV transfers",
+  "approach": "在传输开始结束时重算活跃流带宽和剩余时间",
+  "check": "单流、双流错峰与开关关闭对照"
+}

@@ -1,0 +1,13 @@
+{
+  "repo": "nextcloud/viewer",
+  "number": 3072,
+  "created": "2025-09-25T08:07:12Z",
+  "edited": "2025-09-25T08:16:03Z",
+  "opened": "2026-02-25T12:40:16Z",
+  "language": "JavaScript",
+  "id": 58,
+  "source_hash": "6412c9852ca0aa891bf45bbc6efbee16aef730ff573e9980458f1966d101f5e4",
+  "subject": "fix: Avoid clipping filter labels",
+  "approach": "调整标签行高和容器溢出",
+  "check": "不同字号下核对 g、j、p 下沿"
+}

@@ -1,0 +1,13 @@
+{
+  "repo": "objectionary/eo",
+  "number": 5043,
+  "created": "2026-04-23T23:23:47Z",
+  "edited": "2026-04-23T23:27:50Z",
+  "opened": "2026-04-25T16:47:48Z",
+  "language": "Java",
+  "id": 93,
+  "source_hash": "8e1a08c6ebc936273b05f984d4b88a0d67b994ae8c1579841292d2764122ab86",
+  "subject": "fix: Floor negative fractions toward negative infinity",
+  "approach": "对有小数余量的负数修正截断结果",
+  "check": "负小数、负整数、零、正数"
+}

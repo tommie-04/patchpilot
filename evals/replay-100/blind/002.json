@@ -1,0 +1,13 @@
+{
+  "repo": "jacebrowning/memegen",
+  "number": 1090,
+  "created": "2026-10-28T20:56:44Z",
+  "edited": null,
+  "opened": "2026-10-28T21:22:57Z",
+  "language": "Python",
+  "id": 2,
+  "source_hash": "902ebff8032dcb2c52250ba414790d1ae3076fcc75e8d89e09e4cfe5a6adec74",
+  "subject": "ci: Align coverage output and declared imports",
+  "approach": "让 CircleCI 读取 pytest 的实际产物并核对直接依赖",
+  "check": "干净安装后检查报告路径和导入"
+}

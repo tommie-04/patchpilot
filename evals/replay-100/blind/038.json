@@ -1,0 +1,13 @@
+{
+  "repo": "esphome/esphome",
+  "number": 13256,
+  "created": "2026-01-16T01:46:04Z",
+  "edited": null,
+  "opened": "2026-01-24T22:11:06Z",
+  "language": "C++",
+  "id": 38,
+  "source_hash": "00ade3bfaf7893a93cead613d9f8200371a5448a515d68d4a2dc50f7a43a1a9a",
+  "subject": "refactor: Keep component ownership in heater implementations",
+  "approach": "基础实体去掉 Component，具体实现补继承",
+  "check": "编译模板实现和独立实体"
+}

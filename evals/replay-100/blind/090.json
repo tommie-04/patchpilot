@@ -1,0 +1,13 @@
+{
+  "repo": "allenhutchison/obsidian-gemini",
+  "number": 680,
+  "created": "2026-04-24T19:54:35Z",
+  "edited": null,
+  "opened": "2026-04-25T14:49:14Z",
+  "language": "TypeScript",
+  "id": 90,
+  "source_hash": "72efa6d37c0777252483930e855047c5977fcb24cdc5902b4eab924d69deba33",
+  "subject": "docs: Explain why scheduled task cancellation is not awaited",
+  "approach": "在生命周期清理处写明并发顺序和禁止等待的原因",
+  "check": "沿调用链确认说明与行为一致"
+}

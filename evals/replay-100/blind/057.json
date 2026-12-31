@@ -1,0 +1,13 @@
+{
+  "repo": "sveltejs/kit",
+  "number": 14921,
+  "created": "2025-11-13T14:17:40Z",
+  "edited": "2025-11-15T15:07:00Z",
+  "opened": "2026-02-25T13:13:32Z",
+  "language": "JavaScript",
+  "id": 57,
+  "source_hash": "d95332be09f681ff9557b6288c8b504aeb82f630aad5c7ee353b39c51f0187f1",
+  "subject": "fix: Use destination URL for preloaded remote queries",
+  "approach": "预加载阶段绑定目标页面的路由参数",
+  "check": "从上一页跳转与刷新获得相同 slug"
+}

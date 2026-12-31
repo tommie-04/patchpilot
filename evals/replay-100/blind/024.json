@@ -1,0 +1,13 @@
+{
+  "repo": "lxc/distrobuilder",
+  "number": 1018,
+  "created": "2026-10-28T20:49:27Z",
+  "edited": null,
+  "opened": "2026-10-28T20:55:44Z",
+  "language": "Go",
+  "id": 24,
+  "source_hash": "d84d3dc7479c0acfb73812027d5659a2803dfa834d00583258d52c943c242147",
+  "subject": "build: Refresh the snap distribution",
+  "approach": "核对打包渠道与发布版本，修正发布或安装指引",
+  "check": "从指引全新安装核对版本"
+}

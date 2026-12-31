@@ -1,0 +1,13 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 15869,
+  "created": "2025-08-20T14:47:33Z",
+  "edited": "2025-08-20T14:47:45Z",
+  "opened": "2026-01-23T20:19:08Z",
+  "language": "Rust",
+  "id": 18,
+  "source_hash": "a91a626bf0174427a86cc31809b39c8ad6690243fd1b3cfc0ff5ffbb7987be65",
+  "subject": "feat: Lint redundant readme settings",
+  "approach": "复用清单推断规则，仅提示等价显式值",
+  "check": "默认文件和自定义位置分别验证"
+}

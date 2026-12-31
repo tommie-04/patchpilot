@@ -1,0 +1,13 @@
+{
+  "repo": "TerraFirmaGreg-Team/Modpack-Modern",
+  "number": 5046,
+  "created": "2026-09-28T18:41:44Z",
+  "edited": null,
+  "opened": "2026-09-28T20:32:37Z",
+  "language": "JavaScript",
+  "id": 47,
+  "source_hash": "f1ae36656ba87c9e6c329497c3f8d0a2bef88084a0e6e7625a38d6e65304f421",
+  "subject": "fix: Match concrete movement bonuses for titanium rebar",
+  "approach": "对齐同类方块的速度配置",
+  "check": "比较普通、钛筋混凝土和非混凝土"
+}

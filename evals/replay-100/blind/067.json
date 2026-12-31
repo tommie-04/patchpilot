@@ -1,0 +1,13 @@
+{
+  "repo": "mixxxdj/mixxx",
+  "number": 15802,
+  "created": "2025-12-29T17:11:44Z",
+  "edited": null,
+  "opened": "2026-02-25T08:23:55Z",
+  "language": "C++",
+  "id": 67,
+  "source_hash": "889fda60a37c7bd9db8e885088c2931bec467547a51376827718e2cceb258b65",
+  "subject": "fix: Handle controller builds without stems",
+  "approach": "访问 stemsModel 前检查功能是否可用",
+  "check": "分别加载有无 stems 的脚本"
+}

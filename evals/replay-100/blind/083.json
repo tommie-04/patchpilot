@@ -1,0 +1,13 @@
+{
+  "repo": "IvanMurzak/Unity-MCP",
+  "number": 601,
+  "created": "2026-03-25T10:28:16Z",
+  "edited": null,
+  "opened": "2026-03-25T11:57:56Z",
+  "language": "C#",
+  "id": 83,
+  "source_hash": "a965f57f76e3e4200cedc9c7912505a034ff7d9c75ec85afd905160fc726924f",
+  "subject": "test: Isolate tool state from editor preferences",
+  "approach": "测试显式设置工具和日志状态并恢复原配置",
+  "check": "全部关闭和默认状态分别跑套件"
+}

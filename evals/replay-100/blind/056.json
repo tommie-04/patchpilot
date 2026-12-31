@@ -1,0 +1,13 @@
+{
+  "repo": "PipedreamHQ/pipedream",
+  "number": 19870,
+  "created": "2026-01-28T08:37:55Z",
+  "edited": null,
+  "opened": "2026-02-25T21:19:50Z",
+  "language": "JavaScript",
+  "id": 56,
+  "source_hash": "36354ce20888210fcfa2eb4db8fb09f1b25eaa3955ed5b766d83075b4ec7de4e",
+  "subject": "fix: Append Sheets rows after existing data",
+  "approach": "检查追加范围与末行定位，使用真实样表复现",
+  "check": "含空行与连续订单两次追加不覆盖"
+}

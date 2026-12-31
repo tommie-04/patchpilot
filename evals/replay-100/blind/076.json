@@ -1,0 +1,13 @@
+{
+  "repo": "DSpace/DSpace",
+  "number": 12050,
+  "created": "2026-03-02T11:08:20Z",
+  "edited": "2026-03-02T11:11:27Z",
+  "opened": "2026-03-25T19:21:37Z",
+  "language": "Java",
+  "id": 76,
+  "source_hash": "cbe5fe08017df9f4ca7a514d97df204b755e1d8082dded2c50b605267127a146",
+  "subject": "fix: Exclude the protocol from OAI identifier prefixes",
+  "approach": "将默认标识前缀改为主机名且保留显式覆盖",
+  "check": "生成记录并按 OAI 示例核对"
+}

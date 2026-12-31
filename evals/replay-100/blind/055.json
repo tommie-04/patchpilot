@@ -1,0 +1,13 @@
+{
+  "repo": "tracel-ai/burn",
+  "number": 4570,
+  "created": "2026-02-25T18:11:48Z",
+  "edited": null,
+  "opened": "2026-02-25T18:18:19Z",
+  "language": "Rust",
+  "id": 55,
+  "source_hash": "e0ab563aa9b48c02de99016d721278fc4f0789555c5bd5ea7ae90320a660bd17",
+  "subject": "fix: Restore Candle dtype conversions",
+  "approach": "调整通配分支顺序让具体类型转换可达",
+  "check": "覆盖两种转换和未支持类型"
+}

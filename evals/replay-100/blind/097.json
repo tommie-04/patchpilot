@@ -1,0 +1,13 @@
+{
+  "repo": "spiceai/spiceai",
+  "number": 10513,
+  "created": "2026-04-24T10:47:04Z",
+  "edited": "2026-04-25T08:09:35Z",
+  "opened": "2026-04-25T08:48:26Z",
+  "language": "Rust",
+  "id": 97,
+  "source_hash": "0b377a9b9fa3c0271117bce031eb0d307db286b20c36df7aff1fdc3039469420",
+  "subject": "fix: Bind vector search named arguments",
+  "approach": "显式绑定命名参数并传给查询计划",
+  "check": "EXPLAIN 对照 limit、column 和分数开关"
+}

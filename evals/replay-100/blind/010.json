@@ -1,0 +1,13 @@
+{
+  "repo": "orval-labs/orval",
+  "number": 2852,
+  "created": "2026-01-25T10:20:47Z",
+  "edited": null,
+  "opened": "2026-01-25T10:33:32Z",
+  "language": "TypeScript",
+  "id": 10,
+  "source_hash": "dafd0502124fa17c66138ac435a6b23ec86192eb0c295062fdd049075858fe00",
+  "subject": "fix: Deduplicate generated union members",
+  "approach": "拼接联合类型前按首次出现去重",
+  "check": "重复 null 与嵌套类型的生成快照"
+}

@@ -1,0 +1,13 @@
+{
+  "repo": "elfmz/far2l",
+  "number": 3201,
+  "created": "2026-01-12T05:05:16Z",
+  "edited": null,
+  "opened": "2026-01-24T16:44:36Z",
+  "language": "C++",
+  "id": 42,
+  "source_hash": "3947381eca4a5ebae95ebf1889f155ce67ea271f8fa740afee36613c1dcaca42",
+  "subject": "fix: Detect supported image output in WezTerm",
+  "approach": "核对终端能力探测与协议选择",
+  "check": "受支持终端和普通终端回退"
+}

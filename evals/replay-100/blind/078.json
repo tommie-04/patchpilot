@@ -1,0 +1,13 @@
+{
+  "repo": "MudBlazor/MudBlazor",
+  "number": 11867,
+  "created": "2025-09-10T15:30:53Z",
+  "edited": "2025-09-10T15:31:19Z",
+  "opened": "2026-03-25T16:47:46Z",
+  "language": "C#",
+  "id": 78,
+  "source_hash": "7d631d316cc6c69e166b153d3c3a8f5b734959a6688d8998203134ceb662640e",
+  "subject": "fix: Preserve the full MudTabs click target",
+  "approach": "检查拖拽包装与点击区域重叠",
+  "check": "两侧点击和拖动均工作"
+}

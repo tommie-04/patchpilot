@@ -1,0 +1,13 @@
+{
+  "repo": "rust-diplomat/diplomat",
+  "number": 1016,
+  "created": "2026-01-21T23:49:46Z",
+  "edited": "2026-01-21T23:52:15Z",
+  "opened": "2026-01-23T19:37:54Z",
+  "language": "Rust",
+  "id": 19,
+  "source_hash": "039d9745343ad47ff3fa58867c17c457d8a8651816a1b6f130bf1e3fa06d4321",
+  "subject": "feat: Honor feature gates during generation",
+  "approach": "按启用特性筛选参与生成的类型",
+  "check": "开关 feature 比较导出差异"
+}

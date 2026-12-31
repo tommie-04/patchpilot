@@ -1,0 +1,13 @@
+{
+  "repo": "medic/cht-core",
+  "number": 6495,
+  "created": "2020-06-17T10:56:58Z",
+  "edited": "2024-12-18T17:19:23Z",
+  "opened": "2026-09-28T17:39:39Z",
+  "language": "JavaScript",
+  "id": 48,
+  "source_hash": "35fe0fc05b00d5409932d6184e629a75fe975de28f8506611b257706c4cdeded",
+  "subject": "test: Cover half hour time zone offsets",
+  "approach": "用带分钟偏移的日期代替整小时假设",
+  "check": "UTC 与半小时时区运行同一测试"
+}
