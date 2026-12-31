@@ -1,0 +1,4 @@
+interface:
+  display_name: "PatchPilot"
+  short_description: "Find active projects and make a useful contribution"
+  default_prompt: "Use $patchpilot to find 3–5 active GitHub projects that fit my experience with agents and RAG. Show issues, rules and example PRs."

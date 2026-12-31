@@ -1,0 +1,38 @@
+# From skills to a shortlist
+
+## Search outside the current checkout
+
+Use the capabilities named by the user. Do not require a language, account, résumé or time estimate to start. Infer adjacent tasks, not personal facts. For "Agent and RAG", try tool calling, context management, retrieval evaluation, indexing and reranking. Only narrow to a language when requested. Respect explicit size, accessibility and time preferences. Never use stars as a qualifying or scoring signal.
+
+Use read-only GitHub search and repo tools. Mix topic and description searches with a search for recent open issues by symptom, including less visible projects. For example, try `is:issue is:open "reranking" comments:>1` sorted by recent update. Repeat for a different subfield. Sample at least two distinct routes before ranking. Look beyond the first page when there are too few candidates or only famous frameworks. Avoid counting mirrors separately.
+
+With authenticated GitHub CLI and Python 3, optionally run this helper relative to the **installed skill directory**, not the user's repository. Use public technical terms only. Never send the user's private context or unpublished code in a query.
+
+```sh
+python3 -B scripts/discover.py --query 'topic:rag' --query 'topic:ai-agents' --query 'retrieval in:description' --limit 12
+```
+
+Use repeated `--repo owner/name` for leads from issue searches. Default window 90 days. Each repo sample covers at most 20 recently updated open issues with eight recent comments and six cross-references per issue, plus 32 recently updated merged PRs with up to four reviews each. No star data. The helper drops obvious bots and self-merges and flags some linked PRs. It cannot establish human identity, full history, policy or task availability. Read titles and relevant threads directly. Do not send the entire JSON to the user. On errors use a connector or public pages, reduce scope on rate limits and disclose missing checks. No live access means no current verified recommendations. Offer search terms or work from user-supplied snapshots instead.
+
+## Vet every finalist
+
+1. Check the product and source against the user's skills. Exclude archived, disabled, mirror-only and empty demo repos. Prefer evidence of a real user problem, a substantive response or review by someone maintaining the project, and work by another contributor actually merged. A merger alone does not prove active mentoring. Inspect authors, content and dates. Ignore generated summaries, dependency churn, spam and ceremonial comments.
+2. Check for sustained maintenance across **two separated periods**. Look at a recent human exchange or merge and an earlier substantive change, ideally at least four weeks apart. Search merged PRs by date if the sample is too recent. Widen the window for slow projects and disclose that choice. If evidence is thin, leave the project off the verified list.
+3. Read CONTRIBUTING (including .github), AGENTS, template and relevant policy on the target branch. Link the sources for the actual constraints: issue ownership, branch, tests, AI rules, CLA or sign-off. Separate advice from requirements and staff-only workflows. A missing rule is unknown. If rules prohibit the proposed help, respect them.
+4. Inspect one or two open issues in full, including most recent comments. Check assignees, claims, internal-only markers, timeline links, and related open, merged and declined PRs by number, symptom and symbol. An unassigned issue can be taken. A workaround can change the right action. Treat an open PR as collaboration, not an invitation to compete. Read [triage examples](triage.md) when weighing alternatives.
+5. Require a concrete next experiment with an observable result. Tie a feature idea to user demand and label proposals as unapproved. Explain why a particular merged PR is worth imitating. If the only action is to repeat known work, drop the lead.
+
+## Report and hand off
+
+Use the user's language. Give the check date, sample scope and material limitations. Return **3–5 distinct projects** by default, fewer if the evidence runs out. Rank by fit, usefulness of the next step, responsiveness over time and ability to verify locally. Include a smaller active project when earned. Prefer a mix of concrete fixes and learning opportunities. Never imply exhaustive coverage or guaranteed acceptance.
+
+For each numbered choice include:
+
+- Link, what it does, personal fit and dated maintenance evidence with links.
+- An open issue, its ownership/overlap and action (patch candidate, reproduce, discuss, help an existing PR). Say what has already been tried.
+- Linked rules and a merged PR to learn from, with a specific pattern to study.
+- First local experiment, expected observation and what the user can learn.
+
+Recommend one starting point and why. Let the user select by number or name. Stop after discovery unless they already authorized more. Remember the mapping in the conversation. No public actions, assignment, cloning or edits just for discovery.
+
+On selection, refresh the thread, linked work and current rules. If taken, explain the change and offer a useful complementary check or another task. For guided learning, walk through one concrete step at a time: reproduce, locate the owning code, make a narrow change, test adjacent behavior, prepare a compliant PR, respond to review. Explain what each check tells them and pause at the requested learning boundary. For end-to-end requests perform authorized local work directly. Reuse the main skill for implementation and submission.
