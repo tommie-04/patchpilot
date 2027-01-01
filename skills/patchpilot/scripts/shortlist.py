@@ -50,13 +50,23 @@ def reason(row, today, minimum, level, months, recent):
     return None
 
 
-def select(rows, *, asof, count=None, min_stars=10, months=3, recent_days=30, level=3):
+MODES = ('prefer-patch', 'patch-only', 'mixed')
+
+
+def select(rows, *, asof, count=None, min_stars=10, months=3, recent_days=30, level=3,
+           mode='prefer-patch'):
     today = date.fromisoformat(asof)
     minimum, limit = (3, 5) if count is None else (count, count)
     if minimum < 1 or min(min_stars, months, recent_days) < 0 or months > 1200 or level not in (1, 2, 3):
         raise ValueError('Invalid selection options')
-    def rank(x):
-        return (-x['fit'], x['work'] != 'available', -x['stars'])
+    if mode not in MODES:
+        raise ValueError('Invalid contribution mode')
+
+    def rank(row):
+        indirect = row['work'] != 'available'
+        if mode == 'mixed':
+            return (-row['fit'], indirect, -row['stars'])
+        return (indirect, -row['fit'], -row['stars'])
 
     eligible, skipped = {}, []
     for row in rows:
@@ -64,21 +74,29 @@ def select(rows, *, asof, count=None, min_stars=10, months=3, recent_days=30, le
             problem = reason(row,today,min_stars,level,months,recent_days)
         except (KeyError,ValueError,TypeError,AttributeError):
             problem = 'incomplete or malformed evidence'
+        if not problem and mode == 'patch-only' and row['work'] != 'available':
+            problem = 'requires discussion or only adds evidence'
         if problem:
             skipped.append([row.get('repo') if isinstance(row,dict) else None,problem])
         else:
             key = row['repo'].lower()
             if key not in eligible or rank(row) < rank(eligible[key]):
                 eligible[key] = row
-    ranked = sorted(eligible.values(), key=rank)
-    return dict(choices=ranked[:limit], shortfall=max(0, minimum - len(ranked)), skipped=skipped)
+    choices = sorted(eligible.values(), key=rank)[:limit]
+    # Aim for a majority even if all optional slots are filled.
+    target = {'prefer-patch': limit // 2 + 1, 'patch-only': minimum, 'mixed': 0}[mode]
+    patches = sum(row['work'] == 'available' for row in choices)
+    return dict(choices=choices, shortfall=max(0, minimum - len(choices)),
+                patch_shortfall=max(0, target - patches), skipped=skipped)
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Read a JSON array of verified candidates from stdin and print choices, shortfall and skipped as JSON.",
+        description="Read a JSON array of verified candidates from stdin and print choices, shortfall, patch_shortfall and skipped as JSON.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
+    parser.add_argument('--mode', choices=MODES, default='prefer-patch',
+                        help='prioritize independent PRs, require them, or rank all work by fit')
     parser.add_argument('--count', type=int, help='exact target, omit for 3–5', default=argparse.SUPPRESS)
     parser.add_argument('--min-stars', type=int, default=10, help='inclusive star minimum')
     parser.add_argument('--months', type=int, default=3, help='maintenance must exceed this many calendar months')

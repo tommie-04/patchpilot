@@ -8,7 +8,7 @@ Run from the installed skill folder with a private temporary JSON array. Set che
 python3 -B scripts/shortlist.py --min-stars 10 --level 2 < candidates.json
 ```
 
-Read `choices` for ranked repositories and `skipped` for rejection reasons. By default the script returns up to five projects and `shortfall` counts how many are missing from three. Pass `--count N` only for an explicit target, including five. A positive gap triggers [another search](discovery.md). A valid empty array yields an empty list and a gap. Invalid input exits with status 2 and a diagnostic on stderr. The sampler’s JSON object is not a candidate array.
+Read `choices` for ranked repositories and `skipped` for rejection reasons. By default the script returns up to five projects and `shortfall` counts how many are missing from three. Pass `--count N` only for an explicit target, including five. `patch_shortfall` counts missing independent opportunities. Default target is three, or floor(N/2) + 1 for explicit N. In `patch-only` it follows the minimum count, in `mixed` it is zero. A positive value in either field triggers [another search](discovery.md). A valid empty array yields an empty list and a gap. Invalid input exits with status 2 and a diagnostic on stderr. The sampler’s JSON object is not a candidate array.
 
 Each object uses the following shape. This is a fictional historical example; for a live shortlist use newly verified dates and links. Use the [discovery gates](discovery.md) and apply user overrides supported by the script.
 
@@ -30,4 +30,14 @@ Each object uses the following shape. This is a fictional historical example; fo
 }]
 ```
 
-Set level to 1 for a beginner-friendly check, 2 for a bounded engineering change or 3 for specialist work. Choose the user's highest comfortable level with --level. Fit is 1–3 based on skill match, reachable first step and project responsiveness. Higher is better. The script filters by the user's chosen maximum difficulty, then ranks by fit, availability of direct work and stars, in that order. The agent still assesses task value and verifies the evidence. Work can be available, proposal, or new-evidence when there is a verified gap in existing work. Use claimed or overlap to reject duplicates. Policy applies to the specific action. Mark uncertain cases unknown. Mark verified only after checking eligibility, links, dates, policy and current overlap. Use actual merged dates and distinct substantive changes. Exclude suspected manipulation. A successful helper run cannot replace human inspection.
+| Field | Meaning |
+| --- | --- |
+| `level` | 1 beginner, 2 bounded change, 3 specialist. `--level` sets a ceiling only. |
+| `fit` | 1–3, higher for a better skills match, feasible first check and responsive project. Exclude unsuitable tasks before scoring. |
+| `work` | `available` for a welcome independent patch, `proposal` for discussion, `new-evidence` for a missing case in active work. Reject `claimed` and `overlap`. |
+| `policy` | Evaluate the specific action. Only `allowed` passes. Use `unknown` for uncertainty or `blocked` for a prohibition. |
+| `verified` | True only after checking eligibility, links, dates, rules, branch and current ownership. |
+| `rules` | External HTTPS domains are intentional for project documentation sites. Confirm the project links to that policy. Issue, exchange, external PR and activity URLs must belong to this repository. |
+| `experiment` | Concrete input, first check and expected signal. For fixes include the target symbol and proposed regression check. |
+
+Use distinct substantive changes with actual dates. Review task value manually. After filtering, `prefer-patch` ranks independent work first, then fit, then stars. `patch-only` drops all discussion and evidence tasks. `mixed` orders by fit, then independent work, then stars. The same order selects one task per case-insensitive owner/repository pair.

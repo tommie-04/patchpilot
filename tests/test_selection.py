@@ -76,6 +76,36 @@ class Gate(unittest.TestCase):
         self.assertFalse(pick([candidate(level=True), candidate(fit=True)]))
         self.assertFalse(pick([candidate(rules="https://")]))
 
+    def test_patch_search_does_not_stop_at_three_evidence_tasks(self):
+        rows = [candidate(f'o/e{i}', work='new-evidence', fit=3) for i in range(3)]
+        rows.append(candidate('o/fix', fit=2))
+        result = select(rows, asof='2026-05-31')
+        self.assertEqual(result['choices'][0]['repo'], 'o/fix')
+        self.assertEqual(result['shortfall'], 0)
+        self.assertEqual(result['patch_shortfall'], 2)
+        self.assertEqual(pick(rows, mode='mixed')[0]['work'], 'new-evidence')
+        self.assertEqual(select(rows, asof='2026-05-31', mode='mixed')['patch_shortfall'], 0)
+
+    def test_patch_only_and_duplicate_repo(self):
+        rows = [candidate(work='proposal', fit=3), candidate(fit=2),
+                candidate('o/claimed', work='claimed'), candidate('o/wait', work='proposal'),
+                candidate('o/extra', work='new-evidence'), candidate('o/blocked', policy='blocked')]
+        for mode in ('prefer-patch', 'patch-only'):
+            result = select(rows, asof='2026-05-31', mode=mode, count=3)
+            self.assertEqual(result['choices'][0]['work'], 'available')
+            self.assertEqual(result['patch_shortfall'], 2 if mode == 'patch-only' else 1)
+        self.assertEqual(pick(rows, mode='patch-only'), [candidate(fit=2)])
+
+    def test_full_list_can_still_need_independent_work(self):
+        rows = [candidate(f'o/e{i}', work='new-evidence', fit=3) for i in range(8)]
+        rows += [candidate('o/a'), candidate('o/b')]
+        for count, gap in [(None, 1), (1, 0), (2, 0), (3, 0), (4, 1), (5, 1), (7, 2)]:
+            result = select(rows, asof='2026-05-31', count=count)
+            self.assertEqual(result['shortfall'], 0)
+            self.assertEqual(result['patch_shortfall'], gap)
+        rows.append(candidate('o/c'))
+        self.assertEqual(select(rows, asof='2026-05-31')['patch_shortfall'], 0)
+
     def test_personas(self):
         rows=[candidate('a/deep',level=3,stars=15000,fit=3),
               candidate('b/docs',level=1,fit=1),candidate('c/code',level=2,fit=2)]

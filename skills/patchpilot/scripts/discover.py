@@ -10,16 +10,18 @@ import sys
 SEARCH = """query($q:String!, $cursor:String){ search(query:$q,type:REPOSITORY,first:12,after:$cursor){
  pageInfo{hasNextPage endCursor}
  nodes{... on Repository{nameWithOwner}}}}"""
-SAMPLE = """query($owner:String!, $name:String!){
+SAMPLE = """query($owner:String!, $name:String!, $merged:String!){
  repository(owner:$owner,name:$name){
  nameWithOwner stargazerCount description url isPrivate isArchived isDisabled isFork mirrorUrl defaultBranchRef{name}
  issues(first:20,states:OPEN,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{
  title url bodyText updatedAt author{__typename login} assignees(first:3){nodes{login}}
+ opening:comments(first:8){nodes{url bodyText createdAt authorAssociation author{__typename login}}}
  labels(first:6){nodes{name}} comments(last:8){totalCount nodes{url bodyText createdAt authorAssociation author{__typename login}}}
  timelineItems(last:6,itemTypes:[CROSS_REFERENCED_EVENT]){nodes{... on CrossReferencedEvent{
  source{... on PullRequest{url state}}}}}
  }}
- pullRequests(first:32,states:MERGED,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{
+ }
+ merges:search(query:$merged,type:ISSUE,first:32){nodes{... on PullRequest{
  title url mergedAt authorAssociation author{__typename login} mergedBy{__typename login}
  reviews(last:4){nodes{author{__typename login} state url}}
  }}
@@ -83,7 +85,7 @@ def summarize(repo, since, min_stars=0):
     merged, issues = [], []
     for pr in repo['pullRequests']['nodes']:
         author, merger = human(pr['author']), human(pr['mergedBy'])
-        if not author or not merger or author == merger or pr['mergedAt'] < since:
+        if not author or not merger or author == merger or not pr['mergedAt'] or pr['mergedAt'] < since:
             continue
         if re.match(r'^(build|chore)?\(?deps|^bump ', pr['title'], re.I):
             continue
@@ -96,12 +98,15 @@ def summarize(repo, since, min_stars=0):
         if not author or issue['updatedAt'] < since:
             continue
         comments = issue['comments']
+        # Deduplicate overlapping first/last pages in chronological order.
+        pages = issue.get('opening', {}).get('nodes', []) + comments['nodes']
+        thread = list({c['url']: c for c in pages}.values())
         # Claims can come from ordinary contributors even when nobody is assigned.
-        discussion = [c['url'] for c in comments['nodes'] if human(c['author'])]
-        claims = [c['url'] for c in [issue] + comments['nodes']
+        discussion = [c['url'] for c in thread if human(c['author'])]
+        claims = [c['url'] for c in [issue] + thread
                   if human(c['author']) and CLAIM.search(c.get('bodyText') or '')]
         responses = [dict(by=human(c['author']), url=c['url'], date=c['createdAt'])
-                     for c in issue['comments']['nodes']
+                     for c in thread
                      if c['authorAssociation'] in ('OWNER','MEMBER','COLLABORATOR')
                      and human(c['author']) not in (None, author) and c['createdAt'] >= since]
         refs = [e['source']['url'] for e in issue['timelineItems']['nodes']
@@ -110,7 +115,7 @@ def summarize(repo, since, min_stars=0):
                            labels=[l['name'] for l in issue['labels']['nodes']],
                            assigned=[a['login'] for a in issue['assignees']['nodes']],
                            possible_claims=claims, responses=responses, related_open_prs=refs,
-                           comment_count=comments['totalCount'],
+                           comment_count=comments['totalCount'], comments_truncated=comments['totalCount'] > len(thread),
                            latest_human_comment=discussion[-1] if discussion else None))
     return dict(repo=repo['nameWithOwner'], stars=repo['stargazerCount'], description=repo['description'],
                 branch=(repo['defaultBranchRef'] or {}).get('name'), merges=merged, issues=issues)
@@ -170,14 +175,18 @@ def main():
             parser.error('Expected owner/name')
         try:
             owner, slug = name.split('/')
-            repo = query(SAMPLE, owner=owner, name=slug)['repository']
+            # Apply the merge window before sampling, so newly commented old PRs cannot crowd it out.
+            merged = f'repo:{name} is:public is:pr is:merged merged:>={since[:10]} sort:created-desc'
+            data = query(SAMPLE, owner=owner, name=slug, merged=merged)
+            repo = data['repository']
             if not repo:
                 raise RuntimeError('Repository not found or inaccessible')
-            sample = summarize(repo, since, args.min_stars)
-            if sample is None:
-                skipped.append([name, exclusion_reason(repo, args.min_stars)])
-            else:
-                samples.append(sample)
+            reason = exclusion_reason(repo, args.min_stars)
+            if reason:
+                skipped.append([name, reason])
+                continue
+            repo['pullRequests'] = data['merges']
+            samples.append(summarize(repo, since, args.min_stars))
         except AuthenticationError:
             raise
         except (RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError) as error:

@@ -146,7 +146,7 @@ class Signals(unittest.TestCase):
         }
 
         def sample(document, **variables):
-            return {'repository': cases[variables['name']]}
+            return {'repository': cases[variables['name']], 'merges': {'nodes': []}}
 
         args = ['discover.py', '--limit', '8']
         for slug in cases:
@@ -171,7 +171,7 @@ class Signals(unittest.TestCase):
             dict(nameWithOwner='a/ok', isPrivate=False, isArchived=False, isFork=False),
             dict(nameWithOwner='a/fork', isPrivate=False, isArchived=False, isFork=True),
         ], 'pageInfo': {'hasNextPage': False, 'endCursor': None}}}
-        replies = [page, {'repository': dict(project(), nameWithOwner='a/ok', stargazerCount=10)},
+        replies = [page, {'repository': dict(project(), nameWithOwner='a/ok', stargazerCount=10), 'merges': {'nodes': []}},
                    {'repository': dict(project(), isFork=True)}]
         out = StringIO()
         args = ['discover.py', '--query', 'RAG', '--limit', '2']
@@ -185,11 +185,28 @@ class Signals(unittest.TestCase):
         repo = dict(project(), nameWithOwner='a/new', stargazerCount=10)
         with patch('shutil.which', return_value='gh'), patch.object(sys, 'argv', args), \
                 patch.object(mod, 'search_names', return_value=['a/old', 'a/new']), \
-                patch.object(mod, 'query', return_value={'repository': repo}) as request, \
+                patch.object(mod, 'query', return_value={'repository': repo, 'merges': {'nodes': []}}) as request, \
                 redirect_stdout(StringIO()) as out:
             self.assertEqual(mod.main(), 0)
-        request.assert_called_once_with(mod.SAMPLE, owner='a', name='new')
+        request.assert_called_once()
+        data = json.loads(out.getvalue())
+        self.assertEqual(request.call_args.kwargs['merged'],
+                         'repo:a/new is:public is:pr is:merged merged:>=' + data['since'][:10] + ' sort:created-desc')
+        self.assertIn('search(query:$merged', mod.SAMPLE)
+        self.assertEqual(data['samples'][0]['merges'], [])
         self.assertEqual(json.loads(out.getvalue())['attempted'], 1)
+
+    def test_early_claim_and_comment_gap(self):
+        repo = project()
+        issue = repo['issues']['nodes'][0]
+        last = issue['comments']['nodes'][0]
+        early = dict(last, url='early', bodyText='I have a patch ready')
+        issue['opening'] = dict(nodes=[early, last])
+        issue['comments']['totalCount'] = 21
+        result = mod.summarize(repo, '2000-01-01')['issues'][0]
+        self.assertIn('early', result['possible_claims'])
+        self.assertTrue(result['comments_truncated'])
+        self.assertEqual(len(result['responses']), 2)
 
     def test_missing_gh_message(self):
         with patch('shutil.which', return_value=None), patch.object(sys, 'argv', ['discover.py', '--repo', 'a/b']), patch.object(mod, 'query') as query:
